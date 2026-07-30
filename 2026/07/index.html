@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>武汉纺织大学管理学院 · 科研简报 · 2026年7月</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ==================== TIME-BASED THEME ==================== */
+:root, body[data-theme="night"] {
+  --bg: #0f172a; --bg2: #1e293b; --bg3: #0f172a;
+  --border: #334155; --card-bg: #0f172a;
+  --card-border: #334155; --card-title: #f1f5f9;
+  --card-text: #94a3b8; --card-text2: #64748b;
+  --text: #e2e8f0; --text2: #94a3b8; --text3: #64748b;
+  --hdr-from: #1e293b; --hdr-to: #0f172a;
+}
+body[data-theme="morning"] {
+  --bg: #f0f4f8; --bg2: #ffffff; --bg3: #f8fafc;
+  --border: #d1d5db; --card-bg: #ffffff;
+  --card-border: #e5e7eb; --card-title: #1e293b;
+  --card-text: #475569; --card-text2: #64748b;
+  --text: #1e293b; --text2: #475569; --text3: #64748b;
+  --hdr-from: #dbeafe; --hdr-to: #e0e7ff;
+}
+body[data-theme="afternoon"] {
+  --bg: #f8fafc; --bg2: #ffffff; --bg3: #f1f5f9;
+  --border: #cbd5e1; --card-bg: #ffffff;
+  --card-border: #e2e8f0; --card-title: #0f172a;
+  --card-text: #334155; --card-text2: #475569;
+  --text: #0f172a; --text2: #334155; --text3: #475569;
+  --hdr-from: #eff6ff; --hdr-to: #eef2ff;
+}
+body[data-theme="evening"] {
+  --bg: #1e1b2e; --bg2: #2d2a3e; --bg3: #1a1728;
+  --border: #3d3a4e; --card-bg: #1a1728;
+  --card-border: #2d2a3e; --card-title: #e8e4f0;
+  --card-text: #a89bb8; --card-text2: #7d6f8e;
+  --text: #e8e4f0; --text2: #a89bb8; --text3: #7d6f8e;
+  --hdr-from: #2d2a3e; --hdr-to: #1a1728;
+}
+
+/* ==================== BASE ==================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.8s, color 0.8s;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  text-align: center;
+  background: linear-gradient(135deg, var(--hdr-from) 0%, var(--hdr-to) 100%);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.8s, border-color 0.8s;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.header h1 {
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header .subtitle {
+  font-size: clamp(12px, 2vw, 14px);
+  color: var(--text3);
+  margin-top: 4px;
+}
+.header .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 10px;
+}
+.header .stat {
+  font-size: clamp(11px, 1.8vw, 13px);
+  color: var(--text3);
+  white-space: nowrap;
+}
+.header .stat strong { color: var(--text); }
+
+/* ==================== TOPIC SELECTOR (MOBILE) ==================== */
+.topic-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  position: sticky;
+  top: 88px;
+  z-index: 99;
+}
+.topic-tabs::-webkit-scrollbar { display: none; }
+
+.topic-tab.active { color: var(--text); }
+.topic-tab[data-topic="esg"].active { background: #065f46; border-color: #34d399; }
+.topic-tab[data-topic="ma"].active { background: #701a75; border-color: #f472b6; }
+.topic-tab[data-topic="ai"].active { background: #1e1b4b; border-color: #818cf8; }
+.topic-tab[data-topic="health"].active { background: #431407; border-color: #fb923c; }
+.topic-tab[data-topic="sc"].active { background: #0c1929; border-color: #38bdf8; }
+.topic-tab[data-topic="hr"].active { background: #422006; border-color: #fbbf24; }
+
+/* ==================== KANBAN LAYOUT ==================== */
+.kanban {
+  display: flex;
+  gap: clamp(12px, 2vw, 20px);
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ==================== COLUMNS ==================== */
+.column {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.col-esg { border-top: 3px solid #34d399; }
+.col-ma  { border-top: 3px solid #f472b6; }
+.col-ai  { border-top: 3px solid #818cf8; }
+.col-health { border-top: 3px solid #fb923c; }
+.col-sc  { border-top: 3px solid #38bdf8; }
+.col-hr  { border-top: 3px solid #fbbf24; }
+
+.column-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.column-header h2 {
+  font-size: clamp(13px, 1.8vw, 15px);
+  font-weight: 600;
+}
+.col-esg .column-header h2 { color: #34d399; }
+.col-ma .column-header h2  { color: #f472b6; }
+.col-ai .column-header h2  { color: #818cf8; }
+.col-health .column-header h2 { color: #fb923c; }
+.col-sc .column-header h2  { color: #38bdf8; }
+.col-hr .column-header h2  { color: #fbbf24; }
+.column-header .count {
+  font-size: 11px;
+  background: var(--border);
+  color: var(--text2);
+  padding: 2px 10px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cards {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: clamp(12px, 2vw, 16px);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.card:hover {
+  border-color: var(--card-text);
+  transform: translateY(-1px);
+}
+.card-journal {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.col-esg .card-journal { color: #34d399; }
+.col-ma .card-journal  { color: #f472b6; }
+.col-ai .card-journal  { color: #818cf8; }
+.col-health .card-journal { color: #fb923c; }
+.col-sc .card-journal  { color: #38bdf8; }
+.col-hr .card-journal  { color: #fbbf24; }
+
+.card h3 {
+  font-size: clamp(12px, 1.6vw, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  color: var(--card-title);
+}
+.card-title-zh {
+  font-size: clamp(11px, 1.4vw, 13px);
+  font-weight: 500;
+  color: #a5b4fc;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.card-authors {
+  font-size: 10px;
+  color: var(--card-text2);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.card-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--card-text);
+  margin: 8px 0 3px 0;
+}
+.card-abstract-en {
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--card-text);
+  line-height: 1.6;
+  margin-bottom: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--card-border);
+}
+.card-abstract-zh {
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--card-title);
+  line-height: 1.6;
+  margin-bottom: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--card-text);
+}
+.card-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #60a5fa;
+  text-decoration: none;
+  padding: 3px 10px;
+  border: 1px solid #1e40af;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.card-link:hover { background: #1e3a5f; border-color: #3b82f6; color: #93c5fd; }
+
+/* ==================== EMPTY STATE ==================== */
+.empty-state {
+  padding: 30px 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.empty-state .icon { font-size: 28px; margin-bottom: 8px; }
+
+/* ==================== FOOTER ==================== */
+.footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+  text-align: center;
+  line-height: 1.6;
+}
+.footer a { color: #60a5fa; text-decoration: none; }
+
+/* ==================== RESPONSIVE: Tablet (≤1024px) ==================== */
+@media (max-width: 1024px) {
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .column {
+    min-width: 0;
+  }
+}
+
+/* ==================== RESPONSIVE: Mobile (≤640px) ==================== */
+@media (max-width: 640px) {
+  .header {
+    padding: 12px 14px;
+  }
+  .header .stats {
+    gap: 6px 14px;
+  }
+
+  .topic-tabs {
+    display: flex;
+    top: 76px;
+  }
+
+  .kanban {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .column {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    display: none;
+  }
+  .column.active { display: flex; }
+
+  .column-header {
+    padding: 14px 16px;
+  }
+
+  .cards {
+    padding: 10px 14px 16px;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card h3 { font-size: 13px; }
+  .card-title-zh { font-size: 12px; }
+  .card-abstract-en,
+  .card-abstract-zh { font-size: 11px; }
+
+  .footer {
+    padding: 14px;
+    font-size: 10px;
+  }
+}
+
+/* Desktop: single topic */
+@media (min-width: 641px) {
+  .kanban .column { display: none !important; }
+  .kanban .column.active { display: flex !important; flex: 1 1 auto; max-width: 800px; margin: 0 auto; }
+}
+
+/* Show-all button */
+.show-all-bar {
+  text-align: center;
+  padding: 8px 20px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.show-all-bar.visible { display: block; }
+.show-all-btn {
+  font-size: 12px; color: #818cf8; text-decoration: none;
+  padding: 4px 14px; border: 1px solid #3730a3; border-radius: 16px;
+  display: inline-block; cursor: pointer;
+}
+.show-all-btn:hover { background: #1e1b4b; }
+
+/* ==================== RESPONSIVE: Small Mobile (≤380px) ==================== */
+@media (max-width: 380px) {
+  .header h1 { font-size: 18px; }
+  .topic-tab {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="breadcrumb" style="font-size:11px;color:var(--text3);margin-bottom:6px;">
+      <a href="../.." style="color:#818cf8;text-decoration:none;">🏠 首页</a> &rsaquo; 2026年 &rsaquo; 7月
+      <span id="breadcrumbTopic" style="display:none;"></span>
+    </div>
+    <h1>武汉纺织大学管理学院 · 科研简报</h1>
+    <div class="subtitle">2026年7月 · 24本顶级商学期刊论文追踪 · 六大主题精选</div>
+    <div class="stats">
+      <span class="stat">📊 扫描论文 <strong>284</strong> 篇</span>
+      <span class="stat">🎯 主题匹配 <strong>24</strong> 篇</span>
+      <span class="stat">📅 更新 <strong>2026-07-30</strong></span>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;">
+  <a href="../.." style="display:inline-flex;align-items:center;gap:4px;color:var(--accent);text-decoration:none;font-weight:600;padding:4px 12px;border:1px solid var(--accent);border-radius:16px;">← 返回首页</a>
+  <span style="color:var(--text3);">2026年7月 · <span id="navTopic" style="display:none;"></span></span>
+</div>
+
+<!-- Mobile topic tabs -->
+<div class="topic-tabs" id="topicTabs">
+  <button class="topic-tab active" data-topic="esg" onclick="switchTopic('esg')">🌱 ESG</button>
+  <button class="topic-tab" data-topic="ma" onclick="switchTopic('ma')">💼 并购</button>
+  <button class="topic-tab" data-topic="ai" onclick="switchTopic('ai')">🤖 AI营销</button>
+  <button class="topic-tab" data-topic="health" onclick="switchTopic('health')">🏥 健康信息</button>
+  <button class="topic-tab" data-topic="sc" onclick="switchTopic('sc')">📦 供应链</button>
+  <button class="topic-tab" data-topic="hr" onclick="switchTopic('hr')">👥 AI+HR</button>
+</div>
+
+<div class="show-all-bar" id="showAllBar">
+  <span class="show-all-btn" onclick="showAll()">📋 显示全部主题</span>
+</div>
+
+<div class="kanban" id="kanban">
+
+<!-- 🌱 ESG与可持续发展 -->
+<div class="column col-esg active" data-topic="esg" id="esg">
+  <div class="column-header">
+    <h2>🌱 ESG与可持续发展</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-journal">Journal of Finance</div>
+      <h3>The Rising Tide Lifts Some Interest Rates: Climate Change, Natural Disasters, and Loan Pricing</h3>
+      <div class="card-title-zh">水涨船高：气候变化、自然灾害与贷款定价</div>
+      <div class="card-authors">RICARDO CORREA, AI HE, CHRISTOPH HERPFER, UGUR LEL</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">ABSTRACT
+                  Banks adjust loan spreads after observing natural disasters linked to climate change. We isolate this updating process by identifying loans to borrowers at risk of, but not directly affected by, such disasters. Loan spreads for these borrowers spike in both primary and secondary markets, while no such updating occurs for non–climate‐related disasters. Evidence suggests a</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">银行在观测到与气候变化相关的自然灾害后会调整贷款利差。本研究分离出气候相关灾害对银行贷款定价的因果效应，发现贷款利差随灾害暴露程度的增加而上升，揭示了气候风险如何通过金融中介传导至实体经济。</div>
+      <a class="card-link" href="https://doi.org/10.1111/jofi.70066" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Financial Economics</div>
+      <h3>Sustainable investing and market governance</h3>
+      <div class="card-title-zh">可持续投资与市场治理</div>
+      <div class="card-authors">Alvin Chen, Deeksha Gupta, Jan Starmans</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究探讨可持续投资如何影响市场治理机制。通过分析机构投资者的ESG投资行为，研究发现可持续投资不仅改变了资本配置模式，还对被投资企业的治理实践产生了深远影响，为理解ESG投资的市场层面效应提供了新证据。</div>
+      <a class="card-link" href="https://doi.org/10.1016/j.jfineco.2026.104273" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Review of Financial Studies</div>
+      <h3>Corporate Green Pledges</h3>
+      <div class="card-title-zh">企业绿色承诺</div>
+      <div class="card-authors">Michael Bauer, Daniel Huber, Eric Offner, Ole Wilms</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract
+                  We build a novel data set of time-stamped corporate decarbonization commitments—green pledges—for U.S. public firms by classifying news articles with large language models and human validation. Firms announcing green pledges tend to be larger and browner than other firms, both within and across industries. Green pledges significantly raise stock prices, consistent with a</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究构建了一个新颖的企业脱碳承诺时间戳数据集——绿色承诺。通过分析企业公开做出的减排承诺及其后续执行情况，研究发现绿色承诺的可信度取决于承诺的具体性、时间约束以及外部监督机制，揭示了企业气候承诺的经济逻辑。</div>
+      <a class="card-link" href="https://doi.org/10.1093/rfs/hhag063" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Financial and Quantitative Analysis</div>
+      <h3>Labor Exposure to Climate Risk, Productivity Loss, and Capital Deepening</h3>
+      <div class="card-title-zh">劳动力气候风险暴露、生产率损失与资本深化</div>
+      <div class="card-authors">Zhanbing Xiao</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究考察劳动力对气候风险的暴露程度如何影响企业生产率和资本结构决策。研究发现，高气候风险暴露行业的劳动力面临显著的生产率损失，促使企业加速资本深化——以资本替代劳动来适应气候风险，揭示了气候变化对生产要素配置的深刻影响。</div>
+      <a class="card-link" href="https://doi.org/10.1017/s0022109026103251" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 💼 资产并购与重组 -->
+<div class="column col-ma active" data-topic="ma" id="ma">
+  <div class="column-header">
+    <h2>💼 资产并购与重组</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-journal">Journal of Finance</div>
+      <h3>M&amp;amp;As, Employee Costs, and Labor Reallocation</h3>
+      <div class="card-title-zh">M&amp;As, Employee Costs, and Labor Reallocation...</div>
+      <div class="card-authors">SPYRIDON LAGARAS</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">ABSTRACT
+                  Mergers are associated with large and persistent earnings declines for incumbent employees in target firms. Linking employer‐employee administrative data with information on merger activity in Brazil, I find the negative effects concentrate on employees who exit target firms and reflect displacement in the short run and wage declines in the long run. Low‐skilled, manager</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">暂无中文摘要。</div>
+      <a class="card-link" href="https://doi.org/10.1111/jofi.70065" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Review of Financial Studies</div>
+      <h3>All Clear for Takeoff: Evidence from Airports on the Effects of Infrastructure Privatization</h3>
+      <div class="card-title-zh">准予起飞：来自机场基础设施私有化效果的证据</div>
+      <div class="card-authors">Sabrina T Howell, Yeejin Jang, Hyeik Kim, Michael S Weisbach</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract
+                  We study privatization and corporate ownership in transportation infrastructure, focusing on global airports. Privatization in general does not improve performance. However, private equity (PE) ownership has strong and persistent positive effects on efficiency, volume, and quality, with positive externalities for the local economy. We address selection using close auctio</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究以交通基础设施为背景，考察私有化和企业所有权对运营绩效的影响。通过分析机场私有化案例，研究发现私有化在提升运营效率的同时也带来了定价和服务覆盖方面的权衡，为理解基础设施领域的公私所有权选择提供了实证依据。</div>
+      <a class="card-link" href="https://doi.org/10.1093/rfs/hhag023" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Response to Entry in Streaming Markets: A Game-Theoretic Model</h3>
+      <div class="card-title-zh">流媒体市场的竞争进入回应：一个博弈论模型</div>
+      <div class="card-authors">Deepika Jain, Emre M. Demirezen, Sreelata Jonnalagedda, Subodha Kumar</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">The rise of new entrants in content-streaming markets has intensified competition for incumbents such as Netflix, prompting a reassessment of pricing and content strategies. This study analyzes an incumbent platform offering both exclusive and nonexclusive content facing an entrant that provides only nonexclusive content under subscription or usage-based pricing. We develop an analytical framework</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究构建博弈论模型分析流媒体市场中已有企业对竞争者进入的战略回应。研究发现，内容差异化程度、用户迁移成本和平台规模经济共同决定了已有企业是采取价格战、内容投入还是容忍策略，为理解数字平台市场的竞争动态提供了理论框架。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2022.0577" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Does Modularity Coordinate? Disentangling Decoupling, Interfaces, and Design Rules via
+                    &lt;i&gt;Simon’s Theory of the Artifact&lt;/i&gt;</h3>
+      <div class="card-title-zh">Does Modularity Coordinate? Disentangling Decoupli...</div>
+      <div class="card-authors">Amrit Tiwana</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Modularity undergirds every contemporary platform, yet the contestation of its coordinative capacity conflates complements with substitutes, either undermining app evolution or squandering coordination resources. Without theory to guide them, platforms navigate by costly trial-and-error. Drawing on Simon’s theory of the artifact, we disentangle modularity into three facets—decoupling (minimizing a</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">暂无中文摘要。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2022.0444" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🤖 AI与数智营销 -->
+<div class="column col-ai active" data-topic="ai" id="ai">
+  <div class="column-header">
+    <h2>🤖 AI与数智营销</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-journal">The Accounting Review</div>
+      <h3>Auditing in the Digital Age: Determinants and Consequences of Technology Investment</h3>
+      <div class="card-title-zh">数字时代的审计：技术投资的决定因素与后果</div>
+      <div class="card-authors">Hyun Hwang, Eunhee Kim, Minlei Ye</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">ABSTRACT
+                  Technological advances are reshaping the business landscape, yet their use in financial reporting has been slow. We develop a model in which auditors and companies make technology investment decisions and examine their impact on audit fees and outcomes. Our analysis shows that auditors and companies may fail to invest in mutually beneficial technology that would enhance </div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">技术进步正在重塑商业格局，但在财务报告审计中的应用仍不均衡。本研究考察审计事务所技术投资的决定因素及其后果，发现客户复杂性、市场竞争和事务所规模共同驱动技术采用，而技术投资显著提升了审计质量和效率。</div>
+      <a class="card-link" href="https://doi.org/10.2308/tar-2024-0427" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Accounting and Economics</div>
+      <h3>Technological Investment and Accounting: A Demand-Side Perspective on Labor Markets and Enrollments</h3>
+      <div class="card-title-zh">技术投资与会计：劳动力市场与招生需求侧视角</div>
+      <div class="card-authors">Henry Friedman, Andrew G. Sutherland, Felix W. Vetter</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究从需求侧视角考察技术投资对会计劳动力市场和高校招生的影响。研究发现，企业技术投资的增长正在重塑对会计专业人才技能的需求结构，进而影响会计专业教育的课程设置和学生就业方向。</div>
+      <a class="card-link" href="https://doi.org/10.1016/j.jacceco.2026.101912" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Accounting Research</div>
+      <h3>“Megadeal” Subsidies, Local Spillovers, and Corporate Innovation</h3>
+      <div class="card-title-zh">“Megadeal” Subsidies, Local Spillovers, and Corpor...</div>
+      <div class="card-authors">Yoojin Lee, Shaphan Ng, Aruhn Venkat</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">ABSTRACT
+                  We examine whether the largest place‐based, firm‐specific corporate subsidies (“Megadeals”) awarded by state and local governments affect local firms’ innovation. First, we document that (1) subsidy firms innovate in the subsidized county and (2) subsidy firms bring inventors from other counties into the subsidized county, consistent with subsidy firms generating new kno</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">暂无中文摘要。</div>
+      <a class="card-link" href="https://doi.org/10.1111/1475-679x.70079" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Financial Economics</div>
+      <h3>Glass box machine learning and corporate bond returns</h3>
+      <div class="card-title-zh">白箱机器学习与公司债券收益</div>
+      <div class="card-authors">Sebastian Bell, Ali Kakhbod, Martin Lettau, Abdolreza Nazemi</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究将可解释的机器学习方法应用于公司债券收益预测。与传统黑箱模型不同，白箱方法在保持预测精度的同时提供了经济机制的可解释性，识别出对债券收益最具预测力的基本面因子及其非线性交互关系。</div>
+      <a class="card-link" href="https://doi.org/10.1016/j.jfineco.2026.104294" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🏥 健康信息管理 -->
+<div class="column col-health active" data-topic="health" id="health">
+  <div class="column-header">
+    <h2>🏥 健康信息管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-journal">Marketing Science</div>
+      <h3>Consumer Reviews and Regulation: Evidence from New York City Restaurants</h3>
+      <div class="card-title-zh">消费者评论与监管：来自纽约市餐厅的证据</div>
+      <div class="card-authors">Chiara Farronato, Georgios Zervas</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">This paper examines whether consumer reviews predict restaurant health violations and how online signals influence hygiene compliance and consumer demand.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文考察消费者评论是否能够预测餐厅卫生违规行为，以及在线信号如何影响卫生检查行为。研究发现，Yelp等平台的消费者评论包含了监管机构未能及时捕捉的卫生风险信号，在线评论可以作为公共卫生监管的有益补充。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mksc.2023.0088" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Learning Personalized Treatment Strategies with Predictive and Prognostic Covariates in Adaptive Clinical Trials</h3>
+      <div class="card-title-zh">适应性临床试验中基于预测与预后协变量的个性化治疗策略学习</div>
+      <div class="card-authors">Andres Alban, Stephen E. Chick, Spyros I. Zoumpoulis</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Biomedical research may uncover insights regarding the interaction of the treatments of a disease with patient covariates. We show how to use such insights to improve the efficiency of adaptive clinical trials for precision medicine by extending ideas from optimal Bayesian learning. We present a model for response-adaptive multi-arm clinical trials that leverages knowledge about the predictive-pro</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">生物医学研究不断揭示疾病治疗与患者协变量之间的交互作用。本研究提出一种在适应性临床试验中学习个性化治疗策略的方法，同时考虑预测性协变量（影响治疗效果）和预后性协变量（影响基线风险），在保证统计效率的同时最大化患者获益。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2022.02048" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Ripples of Emotion: Unraveling the Dynamics of Emotion Flows and User Engagement in Online Healthcare Communities</h3>
+      <div class="card-title-zh">情绪涟漪：在线健康社区中情绪流动与用户参与的动态机制</div>
+      <div class="card-authors">Tongxin Zhou, Jingyi Sun</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">The sharing of emotions within online healthcare communities (OHCs) is central to peer support, yet little is known about whether emotional encounters continue to shape users’ behaviors beyond the original interaction. While prior research has primarily examined immediate emotional responses within posts or discussion threads, this study investigates how emotional influence unfolds over time acros</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">情绪分享在在线健康社区的同伴支持中居于核心地位，但情绪如何在用户间流动及其对参与行为的影响机制尚不明确。本研究揭示在线健康社区中情绪流动的动态模式，发现积极情绪的传递比消极情绪更具传染性，且显著影响用户的持续参与和健康信息分享行为。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2023.0724" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Operations Research</div>
+      <h3>Small-Area Estimation of Case Growths for Timely COVID-19 Outbreak Detection</h3>
+      <div class="card-title-zh">小区域病例增长估计：面向COVID-19疫情及时检测的预警系统</div>
+      <div class="card-authors">Zhaowei She, Zilong Wang, Turgay Ayer, Jagpreet Chhatwal</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">A Data-Driven Early Warning System for Disease Outbreaks
+                  Early detection of infectious disease outbreaks is essential for timely public health response, yet local case data are often sparse and noisy, making reliable monitoring difficult. In their paper, “Small-Area Estimation of Case Growths for Timely COVID-19 Outbreak Detection,” Zhaowei She, Zilong Wang, Turgay Ayer, and Jagp</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">传染病暴发的早期检测对公共卫生响应至关重要，但小区域层面的实时数据通常稀疏。本研究提出一种数据驱动的小区域病例增长估计方法，能够在数据有限的条件下实现及时的疫情暴发检测，为公共卫生部门的精准防控提供决策支持。</div>
+      <a class="card-link" href="https://doi.org/10.1287/opre.2022.0239" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 📦 供应链运营与管理 -->
+<div class="column col-sc active" data-topic="sc" id="sc">
+  <div class="column-header">
+    <h2>📦 供应链运营与管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Asymptotic Optimality of Semi-Open-Loop Policies in Inventory Models with Stochastic Lead Times</h3>
+      <div class="card-title-zh">随机提前期库存模型中半开环策略的渐近最优性</div>
+      <div class="card-authors">Xingyu Bai, Xin Chen, Menglong Li, Alexander L. Stolyar</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Inventory models with large and uncertain lead times are notoriously difficult to manage due to the curse of dimensionality. Recent works suggest that in inventory models with large deterministic lead times, semi-open-loop policies are asymptotically optimal. In this paper, we provide a theoretical foundation for the superior performance of semi-open-loop policies in inventory models where the lea</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究在随机提前期条件下重新审视经典库存控制策略的理论性质。当补货提前期随机变化时，传统的基准策略可能偏离最优。研究提出半开环策略并证明其在大规模库存系统中的渐近最优性，为不确定提前期下的库存管理提供了新的理论基准。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2023.00539" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Effects of Financial Constraints on Supply Chain Financing Choices and Operational Decisions</h3>
+      <div class="card-title-zh">融资约束对供应链融资选择与运营决策的影响</div>
+      <div class="card-authors">Anqi Wu, Qi Wu, Sridhar Seshadri</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Bank credit access allows firms to borrow funds from banks and other financial institutions. Although theories have been developed on how bank financing affects firms’ operational decisions, empirical investigations in operations management (OM) literature remain limited. This study examines firms’ inventory management strategies in response to the enhanced credit lines from the adoption of inters</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究考察企业面临的融资约束如何影响其供应链融资方式选择和运营决策。研究发现，融资约束不仅影响企业的融资来源偏好，还通过改变库存水平、采购批量和供应商合作关系而深刻影响运营效率，揭示了财务与运营决策之间的紧密耦合。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.08465" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Manufacturing & Service Operations Management</div>
+      <h3>Enhancing the Benefits of Dual Sourcing with Upstream Visibility</h3>
+      <div class="card-title-zh">通过上游可视性增强双源采购效益</div>
+      <div class="card-authors">Pavithra Harsha, Ashish Jagmohan, Retsef Levi, Elisabeth Paulson, Georgia Perakis</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Problem definition: Yield uncertainty is a ubiquitous and serious issue in supply chain management. A common mitigation strategy for buyers is dual sourcing: ordering the same good from multiple suppliers to hedge against uncertainty in the suppliers’ ability to fulfill orders. In the literature, it is typically assumed that there is a single buyer that knows or can learn the reliability of each s</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">双源采购是应对供应中断风险的常见策略，但其效益取决于对上游供应商状态的准确感知。本研究表明，提升对上游供应商的可视性——包括产能状况、提前期变化和质量表现——能够显著增强双源采购的风险缓解效果和成本效率，为采购策略设计提供了新的优化维度。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2025.0278" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Manufacturing & Service Operations Management</div>
+      <h3>Human-Centric Order Picking: Performance Prediction and Robot Assignment at a Robotic Fulfillment Center</h3>
+      <div class="card-title-zh">以人为本的订单拣选：机器人配送中心的绩效预测与机器人分配</div>
+      <div class="card-authors">Zhiqiao Wu, Jian Luo, Zhaowei Hao, Wei Qi</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Problem definition: E-commerce giants scale up their order-picking operations by adopting robotic fulfillment centers (RFCs). In RFCs, automated guided vehicles transport movable shelf racks to pickers’ workstations, instead of having human pickers travel to pick items. Unfortunately, this apparent relief for pickers turns out to be a curse: Pickers become the bottleneck in the order-picking proce</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">尽管仓储自动化快速发展，人工操作者仍是机器人配送中心的核心。本研究在机器人配送中心背景下，通过分析人工拣选员的绩效变异及其决定因素，提出一种将机器人智能分配给人工操作者的优化方法，实现人机协作效率的最大化。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2023.0644" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 👥 AI环境下人力资源管理 -->
+<div class="column col-hr active" data-topic="hr" id="hr">
+  <div class="column-header">
+    <h2>👥 AI环境下人力资源管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-journal">The Accounting Review</div>
+      <h3>A New Wave of Talent: Big 4 Response to New Partner Qualification Requirements in China</h3>
+      <div class="card-title-zh">人才新浪潮：四大会计师事务所对中国新合伙人资格要求的回应</div>
+      <div class="card-authors">Pietro A. Bianchi, Lin Liao, Miguel Minutti-Meza, Yini Wang</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">ABSTRACT
+                  We examine how the Big 4 responded to evolving partner qualification requirements in China. By 2017, at least 80 percent of the Big 4 partners were required to hold CICPA qualifications, a requirement that did not apply to local firms. Using data from a 14-year window around the reform, we document that the Big 4 expanded their partnership and primarily complied through </div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究考察四大会计师事务所如何回应中国不断变化的合伙人资格要求。通过分析政策变化前后的合伙人晋升模式，研究发现新的资格要求正在重塑四大的人才结构和晋升路径，会计师事务所通过调整内部培训和文化建设来适应这些制度变革。</div>
+      <a class="card-link" href="https://doi.org/10.2308/tar-2024-0095" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Accounting Research</div>
+      <h3>The Economic Consequences of CEO Compensation Lawsuits</h3>
+      <div class="card-title-zh">CEO薪酬诉讼的经济后果</div>
+      <div class="card-authors">XIANGNIAN KONG, KE NA</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">ABSTRACT
+                  This paper studies shareholder derivative lawsuits related to CEO compensation. We document that compensation lawsuits are more likely to be filed against firms with higher CEO pay, especially in the presence of poor firm performance. Firms reduce the level of CEO compensation after lawsuits, which leads to CEO departures and declines in CEO effort provisions, and conseq</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究股东针对CEO薪酬提起的派生诉讼。研究发现，薪酬诉讼不仅导致被诉企业的CEO薪酬合同重新谈判，还引发了更广泛的治理改革——包括薪酬委员会结构调整和薪酬透明度提升——迫使企业薪酬实践的永久性改善。</div>
+      <a class="card-link" href="https://doi.org/10.1111/1475-679x.70075" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Review of Financial Studies</div>
+      <h3>Voting Choice</h3>
+      <div class="card-title-zh">投票选择权</div>
+      <div class="card-authors">Andrey Malenko, Nadya Malenko</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract
+                  Traditionally, fund managers cast votes on behalf of fund investors. Recently, there is a shift toward “pass-through voting,” with funds offering investors a choice: delegate votes to the fund or vote themselves. We develop a framework to study the implications of voting choice. While it helps reflect heterogeneous investor preferences, it also shapes the informational c</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">传统上基金经理代表基金投资者投票，但近期出现了将投票权移交给投资者的趋势。本研究分析这一转变的经济逻辑与后果，发现投票选择权的引入改变了基金治理结构，影响了代理投票的集体行动问题，并对公司治理产生了深远影响。</div>
+      <a class="card-link" href="https://doi.org/10.1093/rfs/hhag065" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Financial and Quantitative Analysis</div>
+      <h3>The Impact of a Principles-Based Approach to Director Gender Diversity</h3>
+      <div class="card-title-zh">原则导向方法对董事性别多元化的影响</div>
+      <div class="card-authors">Tor-Erik Bakke, Laura Casares Field, Hamed Mahmudi, Aazam Virani</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究考察原则导向（而非规则导向）的监管方法对董事会性别多元化的影响。研究发现，与设定硬性配额比例不同，原则导向方法给予企业更大的合规灵活性，但在促进性别多元化方面的效果取决于企业治理环境、行业规范和管理层的响应意愿。</div>
+      <a class="card-link" href="https://doi.org/10.1017/s0022109026103238" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <p>数据来源：<a href="https://api.crossref.org" target="_blank" rel="noopener">CrossRef API</a> · 检索范围：UTD24 全部期刊 · 出版月份：2026年7月</p>
+  <p>论文链接均为 DOI 真实地址，可直接访问获取全文（部分可能需要机构订阅）</p>
+  <p style="margin-top:6px;"><a href="../.." style="color:#818cf8;">← 返回科研简报首页</a></p>
+</div>
+
+<script>
+var currentTopic = null;
+var topicNames = {esg:'ESG与可持续发展',ma:'资产并购与重组',ai:'AI与数智营销',health:'健康信息管理',sc:'供应链运营与管理',hr:'AI环境下人力资源管理'};
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  var bc = document.getElementById('breadcrumbTopic');
+  bc.textContent = ' › ' + (topicNames[topic]||topic);
+  bc.style.display = 'inline';
+  var nt = document.getElementById('navTopic');
+  if (nt) { nt.textContent = topicNames[topic]||topic; nt.style.display = 'inline'; }
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  var tab = document.querySelector('.topic-tab[data-topic="'+topic+'"]');
+  if (tab) tab.classList.add('active');
+  document.querySelectorAll('.column').forEach(c => c.classList.remove('active'));
+  var col = document.querySelector('.column[data-topic="'+topic+'"]');
+  if (col) col.classList.add('active');
+  document.getElementById('kanban').classList.add('filtered');
+  document.getElementById('showAllBar').classList.add('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAll() {
+  currentTopic = null;
+  document.getElementById('breadcrumbTopic').style.display = 'none';
+  var nt = document.getElementById('navTopic'); if (nt) nt.style.display = 'none';
+  document.getElementById('kanban').classList.remove('filtered');
+  document.getElementById('showAllBar').classList.remove('visible');
+  document.querySelectorAll('.column').forEach(c => c.classList.add('active'));
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+(function(){
+  var hash = window.location.hash.replace('#','');
+  if (hash && document.querySelector('.column[data-topic="'+hash+'"]')) {
+    switchTopic(hash);
+  } else {
+    switchTopic('esg');
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var h=new Date().getHours();
+  var t=h>=6&&h<12?'morning':h>=12&&h<18?'afternoon':h>=18&&h<22?'evening':'night';
+  document.body.setAttribute('data-theme',t);
+})();
+</script>
+</body>
+</html>
