@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>武汉纺织大学管理学院 · 科研简报 · 2026年9月</title>
+<style>
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ==================== TIME-BASED THEME ==================== */
+:root, body[data-theme="night"] {
+  --bg: #0f172a; --bg2: #1e293b; --bg3: #0f172a;
+  --border: #334155; --card-bg: #0f172a;
+  --card-border: #334155; --card-title: #f1f5f9;
+  --card-text: #94a3b8; --card-text2: #64748b;
+  --text: #e2e8f0; --text2: #94a3b8; --text3: #64748b;
+  --hdr-from: #1e293b; --hdr-to: #0f172a;
+}
+body[data-theme="morning"] {
+  --bg: #f0f4f8; --bg2: #ffffff; --bg3: #f8fafc;
+  --border: #d1d5db; --card-bg: #ffffff;
+  --card-border: #e5e7eb; --card-title: #1e293b;
+  --card-text: #475569; --card-text2: #64748b;
+  --text: #1e293b; --text2: #475569; --text3: #64748b;
+  --hdr-from: #dbeafe; --hdr-to: #e0e7ff;
+}
+body[data-theme="afternoon"] {
+  --bg: #f8fafc; --bg2: #ffffff; --bg3: #f1f5f9;
+  --border: #cbd5e1; --card-bg: #ffffff;
+  --card-border: #e2e8f0; --card-title: #0f172a;
+  --card-text: #334155; --card-text2: #475569;
+  --text: #0f172a; --text2: #334155; --text3: #475569;
+  --hdr-from: #eff6ff; --hdr-to: #eef2ff;
+}
+body[data-theme="evening"] {
+  --bg: #1e1b2e; --bg2: #2d2a3e; --bg3: #1a1728;
+  --border: #3d3a4e; --card-bg: #1a1728;
+  --card-border: #2d2a3e; --card-title: #e8e4f0;
+  --card-text: #a89bb8; --card-text2: #7d6f8e;
+  --text: #e8e4f0; --text2: #a89bb8; --text3: #7d6f8e;
+  --hdr-from: #2d2a3e; --hdr-to: #1a1728;
+}
+
+/* ==================== BASE ==================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.8s, color 0.8s;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  text-align: center;
+  background: linear-gradient(135deg, var(--hdr-from) 0%, var(--hdr-to) 100%);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.8s, border-color 0.8s;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.header h1 {
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header .subtitle {
+  font-size: clamp(12px, 2vw, 14px);
+  color: var(--text3);
+  margin-top: 4px;
+}
+.header .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 10px;
+}
+.header .stat {
+  font-size: clamp(11px, 1.8vw, 13px);
+  color: var(--text3);
+  white-space: nowrap;
+}
+.header .stat strong { color: var(--text); }
+
+/* ==================== TOPIC SELECTOR (MOBILE) ==================== */
+.topic-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  position: sticky;
+  top: 88px;
+  z-index: 99;
+}
+.topic-tabs::-webkit-scrollbar { display: none; }
+
+.topic-tab.active { color: var(--text); }
+.topic-tab[data-topic="esg"].active { background: #065f46; border-color: #34d399; }
+.topic-tab[data-topic="ma"].active { background: #701a75; border-color: #f472b6; }
+.topic-tab[data-topic="ai"].active { background: #1e1b4b; border-color: #818cf8; }
+.topic-tab[data-topic="health"].active { background: #431407; border-color: #fb923c; }
+.topic-tab[data-topic="sc"].active { background: #0c1929; border-color: #38bdf8; }
+.topic-tab[data-topic="hr"].active { background: #422006; border-color: #fbbf24; }
+
+/* ==================== KANBAN LAYOUT ==================== */
+.kanban {
+  display: flex;
+  gap: clamp(12px, 2vw, 20px);
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ==================== COLUMNS ==================== */
+.column {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.col-esg { border-top: 3px solid #34d399; }
+.col-ma  { border-top: 3px solid #f472b6; }
+.col-ai  { border-top: 3px solid #818cf8; }
+.col-health { border-top: 3px solid #fb923c; }
+.col-sc  { border-top: 3px solid #38bdf8; }
+.col-hr  { border-top: 3px solid #fbbf24; }
+
+.column-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.column-header h2 {
+  font-size: clamp(13px, 1.8vw, 15px);
+  font-weight: 600;
+}
+.col-esg .column-header h2 { color: #34d399; }
+.col-ma .column-header h2  { color: #f472b6; }
+.col-ai .column-header h2  { color: #818cf8; }
+.col-health .column-header h2 { color: #fb923c; }
+.col-sc .column-header h2  { color: #38bdf8; }
+.col-hr .column-header h2  { color: #fbbf24; }
+.column-header .count {
+  font-size: 11px;
+  background: var(--border);
+  color: var(--text2);
+  padding: 2px 10px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cards {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: clamp(12px, 2vw, 16px);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.card:hover {
+  border-color: var(--card-text);
+  transform: translateY(-1px);
+}
+.card-journal {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.col-esg .card-journal { color: #34d399; }
+.col-ma .card-journal  { color: #f472b6; }
+.col-ai .card-journal  { color: #818cf8; }
+.col-health .card-journal { color: #fb923c; }
+.col-sc .card-journal  { color: #38bdf8; }
+.col-hr .card-journal  { color: #fbbf24; }
+
+.card h3 {
+  font-size: clamp(12px, 1.6vw, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  color: var(--card-title);
+}
+.card-title-zh {
+  font-size: clamp(11px, 1.4vw, 13px);
+  font-weight: 500;
+  color: #a5b4fc;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.card-authors {
+  font-size: 10px;
+  color: var(--card-text2);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.card-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--card-text);
+  margin: 8px 0 3px 0;
+}
+.card-abstract-en {
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--card-text);
+  line-height: 1.6;
+  margin-bottom: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--card-border);
+}
+.card-abstract-zh {
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--card-title);
+  line-height: 1.6;
+  margin-bottom: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--card-text);
+}
+.card-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #60a5fa;
+  text-decoration: none;
+  padding: 3px 10px;
+  border: 1px solid #1e40af;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.card-link:hover { background: #1e3a5f; border-color: #3b82f6; color: #93c5fd; }
+
+/* ==================== EMPTY STATE ==================== */
+.empty-state {
+  padding: 30px 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.empty-state .icon { font-size: 28px; margin-bottom: 8px; }
+
+/* ==================== FOOTER ==================== */
+.footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+  text-align: center;
+  line-height: 1.6;
+}
+.footer a { color: #60a5fa; text-decoration: none; }
+
+/* ==================== RESPONSIVE: Tablet (≤1024px) ==================== */
+@media (max-width: 1024px) {
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .column {
+    min-width: 0;
+  }
+}
+
+/* ==================== RESPONSIVE: Mobile (≤640px) ==================== */
+@media (max-width: 640px) {
+  .header {
+    padding: 12px 14px;
+  }
+  .header .stats {
+    gap: 6px 14px;
+  }
+
+  .topic-tabs {
+    display: flex;
+    top: 76px;
+  }
+
+  .kanban {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .column {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    display: none;
+  }
+  .column.active { display: flex; }
+
+  .column-header {
+    padding: 14px 16px;
+  }
+
+  .cards {
+    padding: 10px 14px 16px;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card h3 { font-size: 13px; }
+  .card-title-zh { font-size: 12px; }
+  .card-abstract-en,
+  .card-abstract-zh { font-size: 11px; }
+
+  .footer {
+    padding: 14px;
+    font-size: 10px;
+  }
+}
+
+/* Desktop: single topic */
+@media (min-width: 641px) {
+  .kanban .column { display: none !important; }
+  .kanban .column.active { display: flex !important; flex: 1 1 auto; max-width: 800px; margin: 0 auto; }
+}
+
+/* Show-all button */
+.show-all-bar {
+  text-align: center;
+  padding: 8px 20px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.show-all-bar.visible { display: block; }
+.show-all-btn {
+  font-size: 12px; color: #818cf8; text-decoration: none;
+  padding: 4px 14px; border: 1px solid #3730a3; border-radius: 16px;
+  display: inline-block; cursor: pointer;
+}
+.show-all-btn:hover { background: #1e1b4b; }
+
+/* ==================== RESPONSIVE: Small Mobile (≤380px) ==================== */
+@media (max-width: 380px) {
+  .header h1 { font-size: 18px; }
+  .topic-tab {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="breadcrumb" style="font-size:11px;color:var(--text3);margin-bottom:6px;">
+      <a href="../.." style="color:#818cf8;text-decoration:none;">🏠 首页</a> &rsaquo; 2026年 &rsaquo; 9月
+      <span id="breadcrumbTopic" style="display:none;"></span>
+    </div>
+    <h1>武汉纺织大学管理学院 · 科研简报</h1>
+    <div class="subtitle">2026年9月 · 24本顶级商学期刊论文追踪 · 六大主题精选</div>
+    <div class="stats">
+      <span class="stat">📊 扫描论文 <strong>388</strong> 篇</span>
+      <span class="stat">🎯 主题匹配 <strong>23</strong> 篇</span>
+      <span class="stat">📅 更新 <strong>2026-09-30</strong></span>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;">
+  <a href="../.." style="display:inline-flex;align-items:center;gap:4px;color:var(--accent);text-decoration:none;font-weight:600;padding:4px 12px;border:1px solid var(--accent);border-radius:16px;">← 返回首页</a>
+  <span style="color:var(--text3);">2026年9月 · <span id="navTopic" style="display:none;"></span></span>
+</div>
+
+<!-- Mobile topic tabs -->
+<div class="topic-tabs" id="topicTabs">
+  <button class="topic-tab active" data-topic="esg" onclick="switchTopic('esg')">🌱 ESG</button>
+  <button class="topic-tab" data-topic="ma" onclick="switchTopic('ma')">💼 并购</button>
+  <button class="topic-tab" data-topic="ai" onclick="switchTopic('ai')">🤖 AI营销</button>
+  <button class="topic-tab" data-topic="health" onclick="switchTopic('health')">🏥 健康信息</button>
+  <button class="topic-tab" data-topic="sc" onclick="switchTopic('sc')">📦 供应链</button>
+  <button class="topic-tab" data-topic="hr" onclick="switchTopic('hr')">👥 AI+HR</button>
+</div>
+
+<div class="show-all-bar" id="showAllBar">
+  <span class="show-all-btn" onclick="showAll()">📋 显示全部主题</span>
+</div>
+
+<div class="kanban" id="kanban">
+
+<!-- 🌱 ESG与可持续发展 -->
+<div class="column col-esg active" data-topic="esg" id="esg">
+  <div class="column-header">
+    <h2>🌱 ESG与可持续发展</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>The ESG-Innovation Disconnect: Evidence from Green Patenting</h3>
+      <div class="card-title-zh">ESG与创新脱节：来自绿色专利的证据</div>
+      <div class="card-authors">Lauren H. Cohen, Umit G. Gurun, Quoc H. Nguyen</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We document that traditional energy firms are key innovators in the United States' green patent landscape. These firms produce more, and significantly higher-quality, green innovation. In many green technology spaces, they appear to be influential first movers and to produce ongoing foundational aspects of innovation and commercialization on which other alternative energy producers build. They additionally invest significantly in labor and capital to complement these green innovations. These traditional energy firms, however, receive significantly lower environmental, social, and governance (ESG) scores and fund flows and are not rewarded for incremental green innovation. This behavior is consistent with a competitive response by traditional energy firms to preempt obsolescence of current technology by investing in future replacement technologies.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文发现传统能源企业是美国绿色专利版图中的关键创新者，产出了更多且质量更高的绿色创新。在许多绿色技术领域，它们是颇具影响力的先行者，并持续产出供其他替代能源企业借力的基础性创新与商业化成果。然而，这些传统能源企业的ESG评分和资金流入却显著更低，其增量绿色创新也未获得市场认可。这一行为与传统能源企业通过投资未来替代技术、以规避现有技术被淘汰的竞争性反应相一致。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.09124" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Waiting or Acting: The Effects of Environmental Regulatory Uncertainty on Green Innovation</h3>
+      <div class="card-title-zh">等待还是行动：环境监管不确定性对绿色创新的影响</div>
+      <div class="card-authors">Jiawei (Brooke) Wang</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">This paper investigates how environmental regulatory uncertainty affects green innovation in polluting firms. The findings suggest that, instead of adopting a passive wait-and-see strategy, polluting firms proactively engage in green innovation and R&D activities. To address endogeneity, I employ an instrumental variable approach using political polarization in roll-call votes on environmental and climate issues in the U.S. House of Representatives. I also exploit the proposal of the Affordable Clean Energy rule in 2018 as an exogenous shock in a difference-in-differences framework. The results are consistent with the growth options view of green innovation in polluting firms. Additional evidence suggests that environmental regulatory uncertainty leads to reductions in toxic emissions.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究环境监管不确定性如何影响污染企业的绿色创新。研究发现，污染企业并未采取被动的观望策略，而是主动开展绿色创新与研发活动。为处理内生性问题，作者利用美国众议院环境与气候议题记名投票中的政治极化作为工具变量，并以2018年《可负担清洁能源》规则的提出作为外生冲击、运用双重差分法。结果与污染企业绿色创新的增长期权观一致，并进一步表明环境监管不确定性会带来有毒排放的减少。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.06051" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Financial Economics</div>
+      <h3>Carbon VIX: Carbon price uncertainty and decarbonization investments</h3>
+      <div class="card-title-zh">碳VIX：碳价不确定性与脱碳投资</div>
+      <div class="card-authors">Maximilian Fuchs, Johannes Stroebel, Julian Terstegge</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文提出并研究衡量碳价格不确定性的“碳VIX”指标，考察碳价波动如何影响企业与市场的脱碳投资决策，为理解气候风险与低碳转型投资之间的关联提供了新的经验证据。</div>
+      <a class="card-link" href="https://doi.org/10.1016/j.jfineco.2026.104328" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">The Accounting Review</div>
+      <h3>The Issuance and Design of Sustainability-Linked Loans</h3>
+      <div class="card-title-zh">可持续发展挂钩贷款的发行与契约设计</div>
+      <div class="card-authors">Aleksander A. Aleszczyk, Maria Loumioti, George Serafeim</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We explore the contract design of sustainability-linked loans (SLLs), a rapidly growing form of ESG-labeled debt that ties loan pricing to firms' sustainability performance. Using a global SLL sample issued between 2017 and 2023, we examine whether SLLs are structured to discipline borrowers with weak ESG performance through stringent sustainability-linked provisions. We find no association between borrower ESG performance and the rigor of SLL provisions, suggesting that SLLs are generally not designed as incentive contracts. Instead, SLL contract design aligns more closely with ESG branding and credit-product-expansion motives: borrowers leverage SLLs to enhance legitimacy and visibility and to attract additional capital, whereas lenders can convey their ESG commitment, cater to investor demand for ESG-labeled debt, and expand their credit product offering. Overall, our evidence suggests that SLLs function primarily as symbolic labels rather than credible mechanisms for driving meaningful improvements in firms' sustainability outcomes.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究可持续发展挂钩贷款（SLL）这一快速增长的ESG标签债务工具的契约设计，其将贷款利率与企业的可持续发展表现挂钩。基于2017至2023年全球SLL样本，作者考察SLL是否通过严格的挂钩条款来约束ESG表现欠佳的借款人。研究发现，借款人ESG表现与SLL条款的严格程度之间并无关联，表明SLL总体上并非作为激励契约设计。相反，SLL的契约设计更符合ESG品牌塑造与信贷产品扩张的动机：借款人借SLL提升合法性与可见度并吸引额外资本，贷款人则传达其ESG承诺、迎合投资者对ESG标签债务的需求并拓展信贷产品线。整体而言，证据表明SLL更多是象征性标签，而非驱动企业可持续发展结果实质改善的可靠机制。</div>
+      <a class="card-link" href="https://doi.org/10.2308/tar-2024-0791" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 💼 资产并购与重组 -->
+<div class="column col-ma active" data-topic="ma" id="ma">
+  <div class="column-header">
+    <h2>💼 资产并购与重组</h2>
+    <span class="count">3篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Board Fiduciary Duty, Communication, and Compensation</h3>
+      <div class="card-title-zh">董事会受托责任、沟通与薪酬</div>
+      <div class="card-authors">Lin Qiu</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">This paper examines the consequences of tightening board fiduciary duty rules in a setting that combines agency frictions and strategic communication. A firm needs to tailor an investment decision (e.g., mergers and acquisitions) to the state of the world. The CEO is privately informed about the state but is an empire builder. The board can learn about the firm's state through exerting a costly information gathering effort or through communication. In equilibrium, the board values communication more than the shareholders do. By granting the CEO a larger equity stake, the board fosters communication, and this reduces its need for costly information acquisition. Anticipating this, rational shareholders can adjust the board's equity stake to boost its effort incentive. Surprisingly, the benefit to shareholders from stricter fiduciary duty rules is nonmonotonic in CEO agency conflicts and can diminish as the severity of agency conflict increases. Moreover, welfare analysis shows that strengthening fiduciary duty rules can weaken board effort incentives and reduce total equity value and overall welfare.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文在结合代理摩擦与策略性沟通的情境下，研究收紧董事会受托责任规则的后果。企业需要根据外部状态定制投资决策（如并购），CEO私下掌握状态信息但又是帝国构建者，董事会则可通过付出成本的信息收集或通过沟通来了解企业状态。均衡中，董事会比股东更看重沟通。通过授予CEO更大的股权份额，董事会能够促进沟通，从而减少对成本高昂的信息收集的需求；理性的股东会据此调整董事会的股权份额以强化其努力激励。研究发现，更严格的受托责任规则给股东带来的好处在CEO代理冲突程度上是非单调的，甚至可能随代理冲突加剧而减弱；福利分析进一步显示，强化受托责任规则可能削弱董事会努力激励、降低总股权价值与整体福利。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.08559" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Private Equity Buyouts and Employee Health</h3>
+      <div class="card-title-zh">私募股权收购与员工健康</div>
+      <div class="card-authors">Pilar Garcia-Gomez, Ernst Maug, Stefan Obernberger</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We examine the role of employee health for the restructuring of the labor force during private equity buyouts using employee-level data of 56,000 Dutch buyout employees. We find no evidence that buyouts have a negative impact on the health of buyout employees. Employees lose income and employment after buyouts, and these losses are far larger for employees in poorer health. The negative effect of buyouts on employees' incomes is buffered by social transfers, and this buffer is larger for employees in poorer health, who exit the labor market at a much higher rate. Health characteristics associated with lower wages in the general population are strongly predictive of job loss after buyouts.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文利用5.6万名荷兰被收购企业员工的数据，研究私募股权收购期间员工健康在劳动力重组中的作用。研究发现，没有证据表明收购对员工健康产生负面影响。收购后员工收入和就业均有所下降，且健康状况较差的员工损失更大。收购对员工收入的负面影响被社会转移支付所缓冲，而这一缓冲对健康状况较差、以更高比率退出劳动力市场的员工更大。在总体人群中与较低工资相关的健康特征，能强烈预测收购后的失业。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2022.01874" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Financial and Quantitative Analysis</div>
+      <h3>Private Equity and Gas Emissions: Evidence from Electric Power Plants</h3>
+      <div class="card-title-zh">私募股权与气体排放：来自发电厂的证据</div>
+      <div class="card-authors">Xuanyu Bai, Youchang Wu</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We examine the effect of private equity buyouts on the environmental performance of U.S. fossil fuel power plants. Output-scaled CO2 emissions are, on average, 4.2% lower after buyouts, predominantly because of fuel-saving improvements in production efficiency. Emission intensities decline more significantly following buyouts backed by pro-ESG private equity because of not only greater efficiency gains but also enhanced emission control. Our results suggest that while private equity firms are effective at implementing environmentally beneficial operational changes that also increase profitability, they do not have strong incentives to undertake environmentally beneficial changes that are privately costly, except for those with pro-ESG preferences.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究私募股权收购对美国化石燃料发电厂环境表现的影响。收购后，以产出衡量的二氧化碳排放平均下降4.2%，这主要源于生产效率提升带来的燃料节约。在由偏好ESG的私募股权支持的收购之后，排放强度下降更为显著，这既因为效率提升更大，也因为排放控制得到加强。结果表明，私募股权机构能够有效实施既环保又能提升盈利能力的运营变革，但对于那些私有成本较高、仅具环保收益的变革，除偏好ESG的机构外，其激励并不强烈。</div>
+      <a class="card-link" href="https://doi.org/10.1017/s0022109026103159" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🤖 AI与数智营销 -->
+<div class="column col-ai active" data-topic="ai" id="ai">
+  <div class="column-header">
+    <h2>🤖 AI与数智营销</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Marketing Science</div>
+      <h3>Leveraging Generative Artificial Intelligence to Create Visual Content in Digital Advertising</h3>
+      <div class="card-title-zh">利用生成式人工智能创作数字广告视觉内容</div>
+      <div class="card-authors">Remi Daviet, Yohei Nishimura</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Creating high-performing, brand-aligned advertising visuals is challenging; we develop a generative AI framework using Bayesian active learning to efficiently discover effective designs.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">创作高效且与品牌调性一致的广告视觉内容颇具挑战。本文开发了一个生成式人工智能框架，利用贝叶斯主动学习来高效地发现有效的广告设计。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mksc.2024.1130" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Marketing Science</div>
+      <h3>The Challenges of Deploying an Algorithmic Pricing Tool: Evidence from Airbnb</h3>
+      <div class="card-title-zh">部署算法定价工具的挑战：来自Airbnb的证据</div>
+      <div class="card-authors">Mohsen Foroughifar, Nitin Mehta</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">This paper examines the challenges of deploying an AI pricing tool developed by Airbnb and explores possible solutions.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文考察部署Airbnb所开发的AI定价工具所面临的挑战，并探讨可能的解决方案。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mksc.2024.0964" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Unlocking Profits in Generative AI: The Impact of AI Adaptive Learning on Freemium Strategy</h3>
+      <div class="card-title-zh">解锁生成式AI利润：AI自适应学习对免费增值策略的影响</div>
+      <div class="card-authors">Yinliang (Ricky) Tan, Ling Zhong, Yi Lu, Jiajia Nie</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">While conventional software is programmed for specific tasks, AI learns and refines its capabilities through a two-stage process: pre-training and fine-tuning. A central feature of this process is the AI adaptive learning embedded in the fine-tuning stage, whereby user interactions refine the AI's capabilities initially developed from publicly available data during pre-training. This feature reshapes the firm's freemium decision. We develop an analytical model to examine how AI adaptive learning affects firms' optimal freemium strategies and find that while a free version can expand the user base and generate learning data, it also intensifies cannibalization of demand and increases the service-cost burden. We demonstrate that highly effective adaptive learning can paradoxically harm profitability by excessively enhancing the free version's appeal and sharply cannibalizing premium demand. We find further that firms may optimally avoid offering a free version even when service costs are minimal, relying instead on reductions to the price of premium service to expand the paid user base.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">传统软件针对特定任务编程，而AI通过预训练与微调的两阶段过程学习并完善自身能力。这一过程的核心是微调阶段嵌入的AI自适应学习，即用户互动不断细化AI基于公开数据预训练形成的能力，并重塑企业的免费增值决策。本文构建分析模型研究AI自适应学习如何影响企业的最优免费增值策略。研究发现，免费版本虽能扩大用户基础并产生学习数据，但也会加剧需求蚕食并增加服务成本负担；高效的自适应学习反而可能因过度提升免费版本吸引力、急剧蚕食付费需求而损害盈利能力。研究进一步发现，即使服务成本极低，企业也可能最优地放弃提供免费版本，转而通过降低付费服务价格来扩大付费用户基础。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2025.2140" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Journal of Marketing Research</div>
+      <h3>Behavioral Research Through Interpretable, Dimensionality-reduced Generative AI Embeddings (BRIDGE): A Method to Incorporate Real-World Stimuli in Consumer Experiments</h3>
+      <div class="card-title-zh">通过可解释、降维的生成式AI嵌入开展行为研究（BRIDGE方法）</div>
+      <div class="card-authors">Anirban Mukherjee, Hannah H. Chang, Sachin Gupta</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Traditional experiments often rely on a few, stylized stimuli, which can limit realism and undermine generalizability beyond the sampled stimuli, known as the stimulus-sampling problem. To address this challenge, this paper introduces BRIDGE, a novel analytical method that enables the use of many unaltered real-world descriptions as experimental stimuli. Leveraging foundational generative AI embeddings, BRIDGE develops structured, low-dimensional, and interpretable representations of focal constructs and statistical controls for non-focal nuisance variations, facilitating causal inference. Extensive Monte Carlo simulations, two coffee certification experiments, and a large-scale choice experiment show that BRIDGE recovers true parameters even when textual stimuli contain unobserved nuisance variations, and can effectively account for different sources of confounding.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">传统实验常依赖少量程式化刺激，这可能限制现实性并削弱超出样本刺激之外的推广性，即所谓的刺激抽样问题。为应对这一挑战，本文提出BRIDGE方法，一种能够将大量未经修改的真实世界描述用作实验刺激的新型分析方法。该方法利用基础生成式AI嵌入，构建结构化、低维且可解释的核心构念表征，并对非核心的干扰变异进行统计控制，从而促进因果推断。大量蒙特卡洛模拟、两项咖啡认证实验以及一项大规模选择实验表明，BRIDGE即使在文本刺激包含未观测干扰变异时也能恢复真实参数，并能有效处理不同来源的混淆。</div>
+      <a class="card-link" href="https://doi.org/10.1177/00222437261484068" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🏥 健康信息管理 -->
+<div class="column col-health active" data-topic="health" id="health">
+  <div class="column-header">
+    <h2>🏥 健康信息管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>A Deep Learning Approach for Predicting FDA's 510(k) Medical Device Recalls Using Device Citation Relationships</h3>
+      <div class="card-title-zh">预测FDA 510(k)医疗器械召回的深度学习方法</div>
+      <div class="card-authors">Yi Zhu, Soumya Sen, Alexander Everhart, Pinar Karaca-Mandic</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">More than 90% of medical devices in the United States are approved through the Food and Drug Administration's 510(k) pathway, primarily based on demonstrating the equivalence of new devices (applicant devices) to previously cleared devices (predicate devices). However, safety concerns are raised as applicant devices cleared this way may be more prone to recalls that relate to substantial patient harm and financial strain on the healthcare system. In response, this work introduces a data-driven information technology approach to predict medical device recalls, aiming to alleviate these safety concerns by augmenting human decision making. The approach primarily uses the characteristics of the network formed by predicate device citation relationships (predicate network), and uses deep learning to tackle three design challenges: learning the predicate network structure, capturing the temporal patterns of predicate network characteristics, and accounting for dependencies across the predicate citation history. Based on 45,398 medical devices cleared between 2003 and 2020, the approach substantially improves recall prediction accuracy and timeliness compared with existing state-of-the-art approaches.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">美国超过90%的医疗器械通过FDA的510(k)通道获批，主要依据是证明新器械（申请器械）与已获批器械（前体器械）的实质等效。然而，通过该通道获批的器械可能更易发生涉及重大患者伤害和医疗系统财务压力的召回。为此，本文提出一种数据驱动的信息技术方法预测医疗器械召回，通过辅助人工决策来缓解这些安全隐患。该方法主要利用前体器械引用关系形成的网络（前体网络）特征，运用深度学习解决三大设计挑战：学习前体网络结构、捕捉前体网络特征的时间模式，以及刻画前体引用历史间的依赖关系。基于2003至2020年间获批的45398个医疗器械，该方法相比现有最先进方法显著提升了召回预测的准确性与及时性。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2024.1351" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">MIS Quarterly</div>
+      <h3>Predicting Consultation Success on Online Health Platforms Using Dynamic Knowledge Networks and Multimodal Data Fusion</h3>
+      <div class="card-title-zh">基于动态知识网络与多模态数据融合的在线健康平台咨询成功预测</div>
+      <div class="card-authors">Shuang Geng, Wenli Zhang, Jiaheng Xie, Gemin Liang, et al.</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Online healthcare consultation in virtual health is an emerging industry marked by innovation and fierce competition. Accurate and early prediction of healthcare consultation success can help online platforms proactively address patient concerns and improve retention rates. However, this prediction task is inherently challenging: patients' needs often remain unclear until they explicitly articulate them, and their questions may evolve throughout the consultation process. Additionally, the task involves processing multimodal input information, including consultation dialogues and the complex network of various stakeholders in a patient's healthcare journey. To address these issues, we propose the dynamic knowledge network and multimodal data fusion framework with a dynamic knowledge graph and multimodal data fusion, which enhances the predictive power of online healthcare consultations.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">在线医疗咨询是虚拟健康领域一个以创新和激烈竞争为特征的新兴行业。对医疗咨询成功的准确、早期预测有助于在线平台主动回应患者关切并提升留存率。然而，这一预测任务具有内在挑战性：患者需求在明确表达前往往模糊，其问题在咨询过程中也可能演变；同时，任务还需处理包括咨询对话和患者就医旅程中多方利益相关者复杂网络在内的多模态输入信息。为此，作者提出“动态知识网络与多模态数据融合”框架，利用动态知识图谱与多模态数据融合增强在线医疗咨询的预测能力。</div>
+      <a class="card-link" href="https://doi.org/10.25300/misq/2025/19444" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Optimizing Interhospital Patient Transfer Decisions: A Queueing Network Approach</h3>
+      <div class="card-title-zh">优化医院间患者转诊决策：一种排队网络方法</div>
+      <div class="card-authors">Timothy C. Y. Chan, Jangwon Park, Frances Pogacar, Vahid Sarhangian, et al.</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Geographical mismatch between demand for care and healthcare resources is a critical challenge for hospital networks, particularly during episodes of surge such as pandemics, mass casualty events, and natural disasters. In such contexts, interhospital patient transfers can play a vital role in balancing congestion and promoting equitable access to care. We propose and investigate interhospital patient transfer policies to alleviate hospital congestion and inequity in the distribution of patients across the health system. We propose a queueing network model capturing salient features of patient flow between acute wards and intensive care units (ICUs) both within and across hospitals, and formulate a stochastic control problem to determine optimal transfer policies. Using the COVID-19 pandemic as a case study, we estimate and validate our model with data from 17 hospitals in Ontario, Canada. Following our policy, the expected number of patient-days above 95% capacity can be reduced by up to 48.4% in wards and 26.4% in ICUs, improving inequity in COVID patient distribution by up to 31.1%.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">医疗需求与医疗资源之间的地理错配是医院网络面临的关键挑战，在疫情、大规模伤亡事件和自然灾害等激增期间尤为突出。在此类情境下，医院间患者转诊可在平衡拥挤、促进医疗服务公平可及方面发挥重要作用。作者提出并研究医院间患者转诊策略，以缓解医院拥挤和患者在医疗系统中的分布不均。研究构建了刻画急症病房与重症监护病房（ICU）内部及院际患者流动特征的排队网络模型，建立随机控制问题以确定最优转诊策略。以COVID-19疫情为案例，作者利用加拿大安大略省17家医院的数据估计并验证模型，结果表明该策略可将超过95%负荷的患者日数在病房减少最高48.4%、在ICU减少26.4%，并将COVID患者分布不均改善最高31.1%。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2025.0497" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Frontiers in Operations: Bounding Counterfactual Outcomes of Health Insurance Delay-and-Deny Practices</h3>
+      <div class="card-title-zh">医疗保险拖延与拒赔实践的反事实结果界定</div>
+      <div class="card-authors">Martin B. Haugh, Raghav Singal</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Health insurance delay-and-deny practices, such as requiring prior authorization, frequently restrict access to timely and necessary medical care. These policies can have severe consequences, including delayed diagnosis and treatment, leading to poor patient outcomes or even death. Counterfactual analysis offers a way to assess the impact of these practices by bounding the likelihood that a patient would have survived under alternative policies. However, quantifying counterfactual probabilities is challenging in dynamic systems, where disease progression is often latent and evolves over time. We develop a principled framework to bound counterfactual probabilities, specifically the probability of necessity (PN), in generalized hidden Markov models (GHMMs). Our approach leverages the structure of GHMMs to construct a feasible space of structural causal models and employs polynomial optimization to compute tight bounds on PN. A data-driven case study on breast cancer screening and treatment demonstrates the power of our framework.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">医疗保险的拖延与拒赔实践（如要求事先授权）常常限制患者获得及时和必要的医疗服务，可能导致诊断与治疗延误，甚至造成不良结局或死亡。反事实分析通过界定在替代政策下患者本可存活的概率来评估这些实践的影响。然而，在疾病进展往往潜伏且随时间演化的动态系统中，量化反事实概率颇具挑战。作者在广义隐马尔可夫模型（GHMM）中构建了一套有原则的框架来界定反事实概率（尤其是必要性概率），利用GHMM的结构构造结构因果模型的可行空间，并采用多项式优化计算必要性概率的紧界。基于乳腺癌筛查与治疗的数据驱动案例研究证明了该框架的有效性。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2025.0030" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 📦 供应链运营与管理 -->
+<div class="column col-sc active" data-topic="sc" id="sc">
+  <div class="column-header">
+    <h2>📦 供应链运营与管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Who Directs the Control Tower? Customer vs. Supplier-Managed Inventory in Supply Chains</h3>
+      <div class="card-title-zh">谁主导控制塔？供应链中客户管理与供应商管理库存</div>
+      <div class="card-authors">Shi Chen, Morris A. Cohen, Hau L. Lee</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Information distortion and incentive misalignment often undermine supply chain performance. In response, many firms adopt a control tower approach, whereby one party assumes responsibility for replenishment decisions across the supply chain. This role may be assigned to the customer, Customer-Managed Inventory (CMI), or to the supplier, Supplier-Managed Inventory (SMI). This paper investigates when one governance structure is preferable. We study a two-echelon, one-to-many supply chain consisting of a single supplier and a customer operating multiple warehouses. We characterize optimal base-stock policies and equilibrium holding-cost-sharing parameters under CMI and SMI and benchmark them against decentralized operations and a fully centralized system. Two primary forces shape the choice between CMI and SMI: the relative shortage penalty costs of the two parties and the structure of the customer's distribution network. Specifically, CMI is preferred when the customer faces relatively higher shortage penalties and operates in a more asymmetric environment.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">信息扭曲与激励错位常常损害供应链绩效。为此，许多企业采用“控制塔”模式，由一方负责整个供应链的补货决策，这一角色既可赋予客户（客户管理库存，CMI），也可赋予供应商（供应商管理库存，SMI）。本文研究何种治理结构更优，考察由单一供应商与经营多个仓库的客户组成的两级一对多供应链。作者刻画了CMI与SMI下的最优基本库存策略与均衡持有成本分摊参数，并将其与分散运营和完全集中系统进行基准比较。研究发现，客户面临相对更高的缺货惩罚且运营环境更不对称时（如需求集中于部分仓库、或各仓库补货提前期差异显著），CMI更优；相反条件下SMI更优。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2025.02137" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Operations Research</div>
+      <h3>Last-Mile Delivery of Malaria Prevention Products in the DRC: An Inventory Management Model Under Supply Chain Disruptions</h3>
+      <div class="card-title-zh">刚果（金）疟疾预防产品的最后一公里配送：供应链中断下的库存管理模型</div>
+      <div class="card-authors">Baris Ata, Amy Lehman, Robert John Montgomery</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Humanitarian operations in some of the world's most remote regions often require ingenuity. The authors partnered with the Lake Tanganyika Floating Health Clinic to deliver malaria prevention products across 41 villages in the far East of the Congo. To allow continuous access to these products in a region that experiences seasonal flooding and frequent armed conflict, the authors introduce a model that incorporates random availability of high-capacity primary delivery methods with agile and costlier secondary delivery methods during disruptions. The optimal policy when the fixed cost varies between the disrupted and normal states is not previously addressed in Markovian inventory model results. The authors prove that an (s, S) policy remains optimal during normal operations even when facing these specific cost dynamics.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">世界一些最偏远地区的人道主义运营往往需要巧思。作者与坦噶尼喀湖水上健康诊所合作，向刚果东部41个村庄配送疟疾预防产品。为使这些产品在季节性洪水和频繁武装冲突的地区持续可及，作者构建了一个模型，将大容量主要配送方式的随机可用性与中断期间更敏捷但成本更高的次要配送方式相结合。在马尔可夫库存模型中，固定成本在中断状态与正常状态之间变化时的最优策略此前尚未被解决。作者证明，即使面对这些特定的成本动态，(s, S)策略在正常运营期间依然最优。降低此类环境下的成本可使更多可能挽救生命的干预措施惠及有需要的人群。</div>
+      <a class="card-link" href="https://doi.org/10.1287/opre.2022.0177" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Cost learning and strategic inventory: who should carry inventory in a vertical supply chain?</h3>
+      <div class="card-title-zh">成本学习与策略性库存：垂直供应链中谁应持有库存？</div>
+      <div class="card-authors">Ganesh Balasubramanian, Benny Mantin, Sachin Jayaswal</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">In a decentralized supply chain, the downstream retailer may strategically carry inventory to induce lower future wholesale prices, triggering the upstream manufacturer to raise the early-period wholesale price to deter such behavior. In the presence of cost learning, where future production cost declines with cumulative early-period production, the manufacturer faces a key trade-off. To accelerate cost learning, should she lower the early-period wholesale price to encourage larger retailer orders and downstream inventory carryover, or should she instead overproduce in the early-period and hold inventory herself, bearing the holding cost? We develop a game-theoretic model to capture such supply chain interactions. We characterize the conditions for different inventory holding patterns in the supply chain, where only the manufacturer, only the retailer, both, or neither carries inventory. Countering the established notion that a manufacturer should hold inventory to enhance cost learning when her holding cost is low, our research reveals that she should abstain from holding any inventory, even at zero holding cost, when the retailer's holding cost is sufficiently low.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">在分散供应链中，下游零售商可能策略性地持有库存以诱导未来更低的批发价，从而促使上游制造商提高早期批发价以遏制这一行为。在成本学习情境下（未来生产成本随早期累计产量下降），制造商面临关键权衡：为加速成本学习，应降低早期批发价以鼓励零售商更大订单和下游库存结转，还是自行在早期超产并持有库存、承担持有成本？作者构建博弈论模型刻画这一互动，并刻画了供应链中仅制造商、仅零售商、两者或两者均不持有库存的不同条件。与“持有成本低时制造商应持有库存以促进成本学习”的传统观念相反，研究发现当零售商持有成本足够低时，即使零持有成本，制造商也应放弃持有任何库存。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2022.0178" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>From Trees to Treewidth: Inventory Management in Complex Supply Chain Networks</h3>
+      <div class="card-title-zh">从树到树宽：复杂供应链网络中的库存管理</div>
+      <div class="card-authors">Philippe Blaettchen, Andre P. Calmon, Georgina Hall, Mohit Tawarmalani</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We propose an exact linear programming (LP)-based solution approach to the Guaranteed Service Model (GSM), one of the most widely applied models for optimizing safety stock placement in supply chain networks. Our approach handles any directed acyclic network and any cost function that depends on a stage's incoming and outgoing service times. It scales polynomially in the number of nodes n, pseudo-polynomially with respect to the bit size of the maximum replenishment time M, and exponentially in its treewidth, which quantifies how tree-like a network is and can be much smaller than n. This contrasts with existing approaches, which scale exponentially in n. In our computational study, the smallest relaxation already recovers an optimal GSM solution on every real-world benchmark instance, leading to substantial speed-ups over the state-of-the-art exact algorithm and commercial general-purpose solvers.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者针对保障服务模型（GSM）——供应链网络中优化安全库存配置应用最广泛的模型之一——提出一种精确的线性规划（LP）求解方法。该方法可处理任意有向无环网络以及取决于阶段进出服务时间的任意成本函数，其复杂度在节点数n上呈多项式增长，在最大补货时间的位宽上呈伪多项式增长，并在树宽上呈指数增长（树宽刻画网络的“类树”程度，可能远小于n）。这与现有在n上呈指数增长的算法形成鲜明对比。计算研究表明，最小松弛已在所有真实基准实例上恢复最优GSM解，较现有最先进精确算法和商用通用求解器大幅提速。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2025.03155" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 👥 AI环境下人力资源管理 -->
+<div class="column col-hr active" data-topic="hr" id="hr">
+  <div class="column-header">
+    <h2>👥 AI环境下人力资源管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Personnel Psychology</div>
+      <h3>Can Nonprofits Gain an Advantage in Employee Retention Through Management Practices? A Comparative Lens for Managing Nonprofit Versus for-Profit Employees</h3>
+      <div class="card-title-zh">非营利组织能否通过管理实践获得员工留任优势？</div>
+      <div class="card-authors">Zhefan Huang, Kaidi Wang, Yixuan Li, Mo Wang, et al.</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Nonprofit organizations (NPOs) face growing competition for human capital from for-profit organizations (FPOs). However, little research adopts a comparative lens to explore management practices that are associated with an advantage in retaining employees for NPOs relative to FPOs. Integrating resource orchestration theory and firm-specific incentives theory, we contend that employee-centered management practices (employee benefits, participation, and training) should be more effective in retaining NPO (versus FPO) employees. We tested our theory with four studies. Study 1 utilized archival survey data from Statistics Canada and showed that employee-centered management practices were associated with lower voluntary turnover rates in NPOs (versus FPOs). Through Study 2, a qualitative study, we identified psychological contract fulfillment as a possible employee-level mechanism that explained the observed differential effects.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">非营利组织（NPO）在人力资本方面面临来自营利组织（FPO）日益激烈的竞争。然而，很少有研究采用比较视角探讨哪些管理实践能为NPO相对于FPO带来员工留任优势。整合资源编排理论与企业特定激励理论，作者认为以员工为中心的管理实践（即员工福利、参与和培训）在留住NPO员工方面应比FPO更有效。作者通过四项研究检验这一理论：其中一项利用加拿大统计局的档案调查数据，发现以员工为中心的管理实践与NPO（相对FPO）更低的主动离职率相关；一项质性研究则识别出心理契约履行这一可能的员工层面机制，解释了所观察到的差异效应。</div>
+      <a class="card-link" href="https://doi.org/10.1111/peps.70042" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Frontiers in Operations: Fair Funnels: Bias, Performance, and Interventions in Multistage Hiring Processes</h3>
+      <div class="card-title-zh">公平漏斗：多阶段招聘过程中的偏见、绩效与干预</div>
+      <div class="card-authors">Eunjee Kim, Xiaoyang Long, Jordan Tong</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Many organizations face evidence of discrimination in their hiring and career advancement outcomes: underrepresentation of a group that cannot be explained by quality differences. Representation is generally the result of a funneling process through multiple stages. Therefore, policymakers seeking to intervene must decide which stage to target, and stakeholders care about both representation and the quality of hires. We develop a stylized mathematical model that captures taste-based and statistical discrimination in a multistage funnel. We show that three distinct discriminatory judgment behaviors work through the funnel in three distinct ways to cause underrepresentation. Whereas common wisdom would suggest targeting regulations and incentives at the stage where underrepresentation appears most severe, our analysis suggests a simple recommendation is surprisingly robust: regulate the top, subsidize the bottom.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">许多组织在招聘和职业晋升结果中面临歧视证据：某些群体的代表性不足无法用质量差异解释。代表性通常是多阶段漏斗过程的结果，因此希望干预的政策制定者必须决定针对哪个阶段，而利益相关者既关注代表性也关注雇佣质量。作者构建了刻画多阶段漏斗中偏好型与统计型歧视的简洁数学模型，表明三种不同的歧视性判断行为通过漏斗以三种不同方式导致代表性不足。与“应在代表性不足最严重的阶段进行干预”的常识相反，分析表明一个出奇稳健的简单建议是：在顶部进行监管、在底部进行补贴。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2025.0053" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>The Impact of Gender Information on Hiring Decisions Based on Self-Set Performance Targets</h3>
+      <div class="card-title-zh">性别信息对基于自设绩效目标的招聘决策的影响</div>
+      <div class="card-authors">Katharina Werner, Susanna Grundmann, Bettina Rockenbach</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Gender-anonymous hiring practices have been widely advocated as a means to reduce labor market inequalities, such as the gender wage gap and the underrepresentation of women in leadership. However, their effectiveness remains debated. This paper studies an experimental labor market where employee candidates set their own performance targets for a real-effort task and employers hire based on these self-set targets. In an online experiment with 4,674 participants, we vary in a 2x2 design whether employers know the candidates' genders and the severity of the payoff consequences if the hired employee misses their target. We find that given equal ability, women set lower targets than men. Higher targets increase the likelihood of being hired, whereas a larger expected target-performance gap reduces hiring chances. Importantly, our findings suggest that gender-anonymous applications may have unintended consequences: when gender is revealed, employers appear to adjust for gender differences in target setting, so women are more likely to be hired and receive higher payoffs when their gender is known. These results indicate that gender-anonymous hiring may backfire for women.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">性别匿名招聘被广泛提倡用于减少劳动力市场不平等，但其有效性仍存争议。本文研究一个实验性劳动力市场，求职者为真实努力任务自设绩效目标，雇主据此做出招聘决策。在4674名参与者的在线实验中，作者通过2×2设计变化雇主是否知晓求职者性别以及目标未达成的后果严重程度。研究发现，能力相同时女性设定的目标低于男性；更高目标增加被录用概率，而更大的预期目标绩效缺口降低录用机会。重要的是，结果表明性别匿名申请可能产生意外后果：当性别可知时，雇主会调整对目标设定性别差异的预期，女性反而更可能被录用并获得更高报酬。这表明性别匿名招聘可能对女性适得其反。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.07050" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Enhancing AI Use: How Complementary System Information Drives Delegation Frequency and Effectiveness</h3>
+      <div class="card-title-zh">提升AI使用：互补性系统信息如何驱动委托频率与有效性</div>
+      <div class="card-authors">Anna Taudien, Andreas Fügener, Alok Gupta, Wolfgang Ketter</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">For a collaboration between humans and artificial intelligence (AI) to be fruitful, tasks should be allocated based on their complementary capabilities. Prior research shows that when humans are responsible for allocating tasks between themselves and an AI through delegation, they often delegate too infrequently or delegate the wrong tasks, preventing complementary performance gains. We study how different types of AI system information affect both delegation frequency and delegation effectiveness. Specifically, we study ex-ante AI certainty (the AI's estimated likelihood of being correct) and ex-post AI outcome information (whether the AI was actually correct on a given task). We show experimentally that presenting either AI certainty before or the AI's outcome after a delegation decision has no or even negative effects on combined human-AI performance. However, providing both AI certainty and AI outcome information leads to increased delegation frequency as well as more effective delegation, ultimately leading to beneficial performance.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">人与人工智能（AI）之间的协作要富有成效，任务应根据双方的互补能力进行分配。既有研究表明，当人类负责在自己与AI之间分配任务时，他们往往委托过少或委托错误的任务，从而阻碍互补性绩效收益。作者研究不同类型的AI系统信息如何影响委托频率与委托有效性，具体研究事前AI确定性（AI对自身正确性的估计概率）与事后AI结果信息（AI在具体任务上是否正确）。实验表明，单独呈现AI确定性或AI结果对联合人机绩效无益甚至有害；但同时提供两者则会增加委托频率并提升委托有效性，最终带来有益绩效。这些发现对协作委托情境下的AI系统设计具有启示意义。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2024.1330" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <p>数据来源：<a href="https://api.crossref.org" target="_blank" rel="noopener">CrossRef API</a> · 检索范围：UTD24 全部期刊 · 出版月份：2026年9月</p>
+  <p>论文链接均为 DOI 真实地址，可直接访问获取全文（部分可能需要机构订阅）</p>
+  <p style="margin-top:6px;"><a href="../.." style="color:#818cf8;">← 返回科研简报首页</a></p>
+</div>
+
+<script>
+
+var currentTopic = null;
+var topicNames = {esg:'ESG与可持续发展',ma:'资产并购与重组',ai:'AI与数智营销',health:'健康信息管理',sc:'供应链运营与管理',hr:'AI环境下人力资源管理'};
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  var bc = document.getElementById('breadcrumbTopic');
+  bc.textContent = ' › ' + (topicNames[topic]||topic);
+  bc.style.display = 'inline';
+  var nt = document.getElementById('navTopic');
+  if (nt) { nt.textContent = topicNames[topic]||topic; nt.style.display = 'inline'; }
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  var tab = document.querySelector('.topic-tab[data-topic="'+topic+'"]');
+  if (tab) tab.classList.add('active');
+  document.querySelectorAll('.column').forEach(c => c.classList.remove('active'));
+  var col = document.querySelector('.column[data-topic="'+topic+'"]');
+  if (col) col.classList.add('active');
+  document.getElementById('kanban').classList.add('filtered');
+  document.getElementById('showAllBar').classList.add('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAll() {
+  currentTopic = null;
+  document.getElementById('breadcrumbTopic').style.display = 'none';
+  var nt = document.getElementById('navTopic'); if (nt) nt.style.display = 'none';
+  document.getElementById('kanban').classList.remove('filtered');
+  document.getElementById('showAllBar').classList.remove('visible');
+  document.querySelectorAll('.column').forEach(c => c.classList.add('active'));
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+(function(){
+  var hash = window.location.hash.replace('#','');
+  if (hash && document.querySelector('.column[data-topic="'+hash+'"]')) {
+    switchTopic(hash);
+  } else {
+    switchTopic('esg');
+  }
+})();
+
+</script>
+
+<script>
+
+(function(){
+  var h=new Date().getHours();
+  var t=h>=6&&h<12?'morning':h>=12&&h<18?'afternoon':h>=18&&h<22?'evening':'night';
+  document.body.setAttribute('data-theme',t);
+})();
+
+</script>
+</body>
+</html>
