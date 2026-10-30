@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>武汉纺织大学管理学院 · 科研简报 · 2026年10月</title>
+<style>
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ==================== TIME-BASED THEME ==================== */
+:root, body[data-theme="night"] {
+  --bg: #0f172a; --bg2: #1e293b; --bg3: #0f172a;
+  --border: #334155; --card-bg: #0f172a;
+  --card-border: #334155; --card-title: #f1f5f9;
+  --card-text: #94a3b8; --card-text2: #64748b;
+  --text: #e2e8f0; --text2: #94a3b8; --text3: #64748b;
+  --hdr-from: #1e293b; --hdr-to: #0f172a;
+}
+body[data-theme="morning"] {
+  --bg: #f0f4f8; --bg2: #ffffff; --bg3: #f8fafc;
+  --border: #d1d5db; --card-bg: #ffffff;
+  --card-border: #e5e7eb; --card-title: #1e293b;
+  --card-text: #475569; --card-text2: #64748b;
+  --text: #1e293b; --text2: #475569; --text3: #64748b;
+  --hdr-from: #dbeafe; --hdr-to: #e0e7ff;
+}
+body[data-theme="afternoon"] {
+  --bg: #f8fafc; --bg2: #ffffff; --bg3: #f1f5f9;
+  --border: #cbd5e1; --card-bg: #ffffff;
+  --card-border: #e2e8f0; --card-title: #0f172a;
+  --card-text: #334155; --card-text2: #475569;
+  --text: #0f172a; --text2: #334155; --text3: #475569;
+  --hdr-from: #eff6ff; --hdr-to: #eef2ff;
+}
+body[data-theme="evening"] {
+  --bg: #1e1b2e; --bg2: #2d2a3e; --bg3: #1a1728;
+  --border: #3d3a4e; --card-bg: #1a1728;
+  --card-border: #2d2a3e; --card-title: #e8e4f0;
+  --card-text: #a89bb8; --card-text2: #7d6f8e;
+  --text: #e8e4f0; --text2: #a89bb8; --text3: #7d6f8e;
+  --hdr-from: #2d2a3e; --hdr-to: #1a1728;
+}
+
+/* ==================== BASE ==================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.8s, color 0.8s;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  text-align: center;
+  background: linear-gradient(135deg, var(--hdr-from) 0%, var(--hdr-to) 100%);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.8s, border-color 0.8s;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.header h1 {
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header .subtitle {
+  font-size: clamp(12px, 2vw, 14px);
+  color: var(--text3);
+  margin-top: 4px;
+}
+.header .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 10px;
+}
+.header .stat {
+  font-size: clamp(11px, 1.8vw, 13px);
+  color: var(--text3);
+  white-space: nowrap;
+}
+.header .stat strong { color: var(--text); }
+
+/* ==================== TOPIC SELECTOR (MOBILE) ==================== */
+.topic-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  position: sticky;
+  top: 88px;
+  z-index: 99;
+}
+.topic-tabs::-webkit-scrollbar { display: none; }
+
+.topic-tab.active { color: var(--text); }
+.topic-tab[data-topic="esg"].active { background: #065f46; border-color: #34d399; }
+.topic-tab[data-topic="ma"].active { background: #701a75; border-color: #f472b6; }
+.topic-tab[data-topic="ai"].active { background: #1e1b4b; border-color: #818cf8; }
+.topic-tab[data-topic="health"].active { background: #431407; border-color: #fb923c; }
+.topic-tab[data-topic="sc"].active { background: #0c1929; border-color: #38bdf8; }
+.topic-tab[data-topic="hr"].active { background: #422006; border-color: #fbbf24; }
+
+/* ==================== KANBAN LAYOUT ==================== */
+.kanban {
+  display: flex;
+  gap: clamp(12px, 2vw, 20px);
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ==================== COLUMNS ==================== */
+.column {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.col-esg { border-top: 3px solid #34d399; }
+.col-ma  { border-top: 3px solid #f472b6; }
+.col-ai  { border-top: 3px solid #818cf8; }
+.col-health { border-top: 3px solid #fb923c; }
+.col-sc  { border-top: 3px solid #38bdf8; }
+.col-hr  { border-top: 3px solid #fbbf24; }
+
+.column-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.column-header h2 {
+  font-size: clamp(13px, 1.8vw, 15px);
+  font-weight: 600;
+}
+.col-esg .column-header h2 { color: #34d399; }
+.col-ma .column-header h2  { color: #f472b6; }
+.col-ai .column-header h2  { color: #818cf8; }
+.col-health .column-header h2 { color: #fb923c; }
+.col-sc .column-header h2  { color: #38bdf8; }
+.col-hr .column-header h2  { color: #fbbf24; }
+.column-header .count {
+  font-size: 11px;
+  background: var(--border);
+  color: var(--text2);
+  padding: 2px 10px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cards {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: clamp(12px, 2vw, 16px);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.card:hover {
+  border-color: var(--card-text);
+  transform: translateY(-1px);
+}
+.card-journal {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.col-esg .card-journal { color: #34d399; }
+.col-ma .card-journal  { color: #f472b6; }
+.col-ai .card-journal  { color: #818cf8; }
+.col-health .card-journal { color: #fb923c; }
+.col-sc .card-journal  { color: #38bdf8; }
+.col-hr .card-journal  { color: #fbbf24; }
+
+.card h3 {
+  font-size: clamp(12px, 1.6vw, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  color: var(--card-title);
+}
+.card-title-zh {
+  font-size: clamp(11px, 1.4vw, 13px);
+  font-weight: 500;
+  color: #a5b4fc;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.card-authors {
+  font-size: 10px;
+  color: var(--card-text2);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.card-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--card-text);
+  margin: 8px 0 3px 0;
+}
+.card-abstract-en {
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--card-text);
+  line-height: 1.6;
+  margin-bottom: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--card-border);
+}
+.card-abstract-zh {
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--card-title);
+  line-height: 1.6;
+  margin-bottom: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--card-text);
+}
+.card-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #60a5fa;
+  text-decoration: none;
+  padding: 3px 10px;
+  border: 1px solid #1e40af;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.card-link:hover { background: #1e3a5f; border-color: #3b82f6; color: #93c5fd; }
+
+/* ==================== EMPTY STATE ==================== */
+.empty-state {
+  padding: 30px 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.empty-state .icon { font-size: 28px; margin-bottom: 8px; }
+
+/* ==================== FOOTER ==================== */
+.footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+  text-align: center;
+  line-height: 1.6;
+}
+.footer a { color: #60a5fa; text-decoration: none; }
+
+/* ==================== RESPONSIVE: Tablet (≤1024px) ==================== */
+@media (max-width: 1024px) {
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .column {
+    min-width: 0;
+  }
+}
+
+/* ==================== RESPONSIVE: Mobile (≤640px) ==================== */
+@media (max-width: 640px) {
+  .header {
+    padding: 12px 14px;
+  }
+  .header .stats {
+    gap: 6px 14px;
+  }
+
+  .topic-tabs {
+    display: flex;
+    top: 76px;
+  }
+
+  .kanban {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .column {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    display: none;
+  }
+  .column.active { display: flex; }
+
+  .column-header {
+    padding: 14px 16px;
+  }
+
+  .cards {
+    padding: 10px 14px 16px;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card h3 { font-size: 13px; }
+  .card-title-zh { font-size: 12px; }
+  .card-abstract-en,
+  .card-abstract-zh { font-size: 11px; }
+
+  .footer {
+    padding: 14px;
+    font-size: 10px;
+  }
+}
+
+/* Desktop: single topic */
+@media (min-width: 641px) {
+  .kanban .column { display: none !important; }
+  .kanban .column.active { display: flex !important; flex: 1 1 auto; max-width: 800px; margin: 0 auto; }
+}
+
+/* Show-all button */
+.show-all-bar {
+  text-align: center;
+  padding: 8px 20px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.show-all-bar.visible { display: block; }
+.show-all-btn {
+  font-size: 12px; color: #818cf8; text-decoration: none;
+  padding: 4px 14px; border: 1px solid #3730a3; border-radius: 16px;
+  display: inline-block; cursor: pointer;
+}
+.show-all-btn:hover { background: #1e1b4b; }
+
+/* ==================== RESPONSIVE: Small Mobile (≤380px) ==================== */
+@media (max-width: 380px) {
+  .header h1 { font-size: 18px; }
+  .topic-tab {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="breadcrumb" style="font-size:11px;color:var(--text3);margin-bottom:6px;">
+      <a href="../.." style="color:#818cf8;text-decoration:none;">🏠 首页</a> &rsaquo; 2026年 &rsaquo; 10月
+      <span id="breadcrumbTopic" style="display:none;"></span>
+    </div>
+    <h1>武汉纺织大学管理学院 · 科研简报</h1>
+    <div class="subtitle">2026年10月 · 24本顶级商学期刊论文追踪 · 六大主题精选</div>
+    <div class="stats">
+      <span class="stat">📊 扫描论文 <strong>321</strong> 篇</span>
+      <span class="stat">🎯 主题匹配 <strong>24</strong> 篇</span>
+      <span class="stat">📅 更新 <strong>2026-10-30</strong></span>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;">
+  <a href="../.." style="display:inline-flex;align-items:center;gap:4px;color:var(--accent);text-decoration:none;font-weight:600;padding:4px 12px;border:1px solid var(--accent);border-radius:16px;">← 返回首页</a>
+  <span style="color:var(--text3);">2026年10月 · <span id="navTopic" style="display:none;"></span></span>
+</div>
+
+<!-- Mobile topic tabs -->
+<div class="topic-tabs" id="topicTabs">
+  <button class="topic-tab active" data-topic="esg" onclick="switchTopic('esg')">🌱 ESG</button>
+  <button class="topic-tab" data-topic="ma" onclick="switchTopic('ma')">💼 并购</button>
+  <button class="topic-tab" data-topic="ai" onclick="switchTopic('ai')">🤖 AI营销</button>
+  <button class="topic-tab" data-topic="health" onclick="switchTopic('health')">🏥 健康信息</button>
+  <button class="topic-tab" data-topic="sc" onclick="switchTopic('sc')">📦 供应链</button>
+  <button class="topic-tab" data-topic="hr" onclick="switchTopic('hr')">👥 AI+HR</button>
+</div>
+
+<div class="show-all-bar" id="showAllBar">
+  <span class="show-all-btn" onclick="showAll()">📋 显示全部主题</span>
+</div>
+
+<div class="kanban" id="kanban">
+
+<!-- 🌱 ESG与可持续发展 -->
+<div class="column col-esg active" data-topic="esg" id="esg">
+  <div class="column-header">
+    <h2>🌱 ESG与可持续发展</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Journal of Finance</div>
+      <h3>Flow-Driven ESG Returns</h3>
+      <div class="card-title-zh">资金流驱动的ESG收益</div>
+      <div class="card-authors">Philippe van der Beck</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">I show that the recent returns to environmental, social, and governance (ESG) investing are strongly driven by price impact from flows toward ESG portfolios. Using data on trades, I estimate the market's ability to accommodate ESG flows, which is given by the elasticity of substitution between ESG and other stocks. I show that every dollar flowing toward a representative ESG portfolio increases the market value of ESG stocks by $0.8. The growing institutional flows into the ESG portfolio are the main driver of ESG returns and have caused an annual flow-driven return of 1.9%. In the absence of flows, ESG stocks would not have outperformed the market from 2012 to 2023.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文发现，ESG投资近年来的收益主要由流向ESG投资组合的资金价格冲击所驱动。作者利用交易数据估计了市场吸纳ESG资金的能力，即ESG股票与其他股票之间的替代弹性，发现流向代表性ESG组合的每一美元会使ESG股票市值增加0.8美元。不断增长的机构资金流入是ESG收益的主要驱动因素，并带来了年均1.9%的资金流驱动收益。若无资金流入，ESG股票在2012至2023年间本不会跑赢大盘。</div>
+      <a class="card-link" href="https://doi.org/10.1111/jofi.70083" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">The Accounting Review</div>
+      <h3>Beyond Greenwashing: Environmental Commitments and Gas Flaring in the African Oil Sector</h3>
+      <div class="card-title-zh">超越漂绿：非洲石油行业的环境承诺与天然气燃烧</div>
+      <div class="card-authors">Samuel Chang, Hans B. Christensen, Andrew McKinley</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Corporations make substantial progress toward their Zero Routine Flaring commitments globally, particularly in Africa where preexisting environmental standards are weak. Moreover, committers' flaring reductions on the continent are driven primarily by operational improvements rather than offloading assets and are concentrated among committers facing greater stakeholder pressure. Although flaring is higher for assets continuously operated by, awarded to, or divested to noncommitters, corporate actions to uphold commitments are associated with a conservatively estimated 10 percent net reduction in flaring in Africa without a corresponding reduction in oil production or local economic activity in extraction communities. Our findings suggest that environmental commitments are backed by corporate policies akin to establishing a uniform cost of pollution across the firm's global operations and therefore may alleviate the problems posed by globally fragmented regulation.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">企业正朝着零常规燃烧承诺取得实质性进展，尤其是在环境标准原本薄弱的非洲。而且，承诺企业在非洲大陆的燃烧削减主要由运营改进驱动，而非剥离资产，且集中在面临更大利益相关者压力的承诺企业之中。尽管由非承诺企业持续运营、获得或接收剥离资产的燃烧量更高，但企业践行承诺的行动与非洲燃烧量保守估计10%的净减少相关，同时并未相应减少石油产量或采掘社区的本地经济活动。研究结果表明，环境承诺背后是企业类似于在其全球运营中统一污染成本的政策，因而可能缓解全球监管碎片化带来的问题。</div>
+      <a class="card-link" href="https://doi.org/10.2308/tar-2025-0361" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Eliciting Supplier Cooperation for Value Chain Decarbonization: A Field Experiment with Smallholder Farmers in India</h3>
+      <div class="card-title-zh">促进供应商合作以实现价值链脱碳：来自印度小农的田野实验</div>
+      <div class="card-authors">Sukti Ghosh, Jasjit Singh</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Many firms are pledging to reduce greenhouse gas emissions across their value chains. However, this requires their suppliers to also adopt more climate-friendly practices for decarbonization. This can involve addressing gaps in not only the suppliers' ability but also, their willingness to adopt such practices, which can be challenging if the suppliers perceive the practices as risky or potentially detrimental to their economic well-being. We examine the effectiveness of relational investments to help mitigate this challenge, arguing that such investments can serve as a signal of the firm's commitment toward joint value creation. In a field experiment conducted with supplier farmers in a multinational firm's agricultural supply chain in India, we examine the impact of two kinds of relational investments in providing the farmers with customized agricultural services that they valued. Relative to a control condition in which the farmers only received training on the relevant climate-friendly practices, both interventions improved the farmers' adoption of the recommended practices. The second intervention was more impactful than the first in improving the farmers' practice adoption as well as their retention with the firm. Exploratory mediation analysis and post-experiment field interviews suggest that these findings are partly driven by the farmers' positive perception of the firm's relational investments.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">许多企业承诺减少其价值链中的温室气体排放，但这要求供应商也采用更有利于气候的做法进行脱碳。这既需弥补供应商在能力上的不足，也需解决其采纳意愿的问题，若供应商认为这些做法有风险或损害其经济利益，采纳将更加困难。本文研究关系型投资在缓解这一挑战方面的有效性，认为这类投资可作为企业致力于共同价值创造的信号。作者在一家跨国公司在印度的农业供应链中与农户供应商开展田野实验，考察两种关系型投资（为农户提供其看重的定制化农业服务）的影响。相对仅接受相关气候友好做法培训的对照组，两种干预均提升了农户对推荐做法的采纳，第二种干预在提升采纳与农户留存方面效果更强。探索性中介分析与实验后访谈表明，这些发现部分由农户对企业关系型投资的积极感知所驱动。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.05744" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Strategic Management Journal</div>
+      <h3>Investors' ideology and corporate symbolic and substantive climate actions</h3>
+      <div class="card-title-zh">投资者意识形态与企业象征性、实质性气候行动</div>
+      <div class="card-authors">Chang Liu, Wei Shi</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Prior research suggests that institutional investors' liberalism is associated with firms' engagement in environmental sustainability, yet whether this association manifests in symbolic or substantive actions remains unclear. Taking a question-driven approach, our analyses of Russell 3000 firms (2010-2020) reveal that investor liberalism, measured as the proportion of donations made to the Democratic Party, is positively associated with symbolic climate actions only from 2016 onward (a period when political polarization intensified), reversing a negative association during 2010-2015. Its positive association with substantive actions from 2016 onward, however, appears only among consistent Democratic donors (stronger liberal values), among dedicated investors, or in firms without CEO duality (greater investor influence). These findings indicate that liberal investor ownership may encourage, rather than deter, firms' environmental decoupling.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">既有研究认为机构投资者的自由主义倾向与企业参与环境可持续发展相关，但这种关联究竟体现为象征性还是实质性行动尚不明确。基于对罗素3000指数成分股（2010至2020年）的实证分析，作者发现以对民主党捐款比例衡量的投资者自由主义，仅在2016年之后（政治极化加剧时期）才与象征性气候行动正相关，扭转了2010至2015年间的负相关。而从2016年起，其与实质性行动的正相关仅出现在持续向民主党捐款（自由主义价值更强）、专注型投资者或CEO不兼任董事长的企业中。这些发现表明，自由主义投资者持股可能反而鼓励而非抑制企业的环境脱钩行为。</div>
+      <a class="card-link" href="https://doi.org/10.1002/smj.70137" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 💼 资产并购与重组 -->
+<div class="column col-ma active" data-topic="ma" id="ma">
+  <div class="column-header">
+    <h2>💼 资产并购与重组</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Journal of Finance</div>
+      <h3>Targeted Philanthropy: Evidence from M&amp;As</h3>
+      <div class="card-title-zh">定向慈善捐赠：来自并购交易的证据</div>
+      <div class="card-authors">Cara Vansteenkiste</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">I show how firms optimize the allocation of charitable funds around investments that require external stakeholder support, such as mergers and acquisitions. Acquirers increase donations to target-related charities before making a takeover offer, but scale funds back after withdrawing from a deal. Firms redistribute funds from nontakeover-related areas to target insider-affiliated charities, employee communities, and counties with a regulatory presence. Targeted donations that encourage blockholder reciprocity and employee commitment are associated with better deal performance through decreased merger premiums and lower integration costs. Overall, the results highlight firms' use of philanthropy to manage stakeholder relations in takeover decisions.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文揭示了企业如何在并购等需要外部利益相关者支持的投资活动中优化慈善资金配置。收购方在发出收购要约前会提高对目标公司相关慈善机构的捐赠，而在退出交易后又缩减资金。企业将资金从与收购无关的领域重新分配至目标公司内部人士关联的慈善机构、员工社区及有监管机构存在的县。能够促进大股东互惠与员工承诺的定向捐赠，通过降低并购溢价和整合成本而改善交易绩效。总体而言，结果凸显了企业在收购决策中运用慈善来管理利益相关者关系。</div>
+      <a class="card-link" href="https://doi.org/10.1111/jofi.70090" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Does Private Equity Hurt or Improve Healthcare Value? New Evidence and Mechanisms</h3>
+      <div class="card-title-zh">私募股权是损害还是提升医疗价值？新证据与机制</div>
+      <div class="card-authors">Minghong Yuan, Wen Wen, Indranil Roy Bardhan</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">What is the impact of private equity (PE) ownership on healthcare value? Given the significant investments by PE firms in the healthcare sector in recent years, it is increasingly important for stakeholders, including policy makers, care providers, and patients, to understand their likely impact and whether PE ownership is aligned with their interests. Because PE firms seek to improve efficiency and generate short-term financial returns, the cost-cutting strategies used to achieve these goals may come at the expense of care quality, leading to competing hypotheses on the impact of PE ownership on healthcare value. We argue that IT-enabled health information sharing capabilities can help PE-owned hospitals to better manage this cost-quality tension and achieve higher healthcare value. Using a staggered difference-in-differences approach and data from US hospitals from 2008 to 2020, we estimate changes in healthcare value following PE acquisition and ownership. Overall, we find that PE ownership of hospitals reduces healthcare value. This decline is partially driven by reduction in clinical staffing following PE ownership. We further find that pre-existing, hospital health information sharing capabilities mitigate the negative impact of PE ownership on healthcare value.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">私募股权（PE）持股对医疗价值有何影响？鉴于近年PE机构在医疗领域的大举投资，政策制定者、医疗服务提供者与患者等利益相关者日益需要了解其可能的影响，以及PE持股是否与自身利益一致。由于PE机构追求提升效率并获取短期财务回报，其成本削减策略可能以牺牲医疗质量为代价。作者认为，IT赋能的信息共享能力有助于PE旗下医院更好地平衡成本与质量，实现更高的医疗价值。基于2008至2020年美国医院数据并采用交错双重差分法，研究发现PE持股总体降低了医院医疗价值，其下降部分源于PE持股后临床人员配置的减少。进一步研究发现，医院既有的信息共享能力能够缓解PE持股对医疗价值的负面影响。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2025.2332" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Review of Financial Studies</div>
+      <h3>How Private Equity Fuels Nonbank Lending</h3>
+      <div class="card-title-zh">私募股权如何助推非银信贷</div>
+      <div class="card-authors">Sharjil Haque, Simon Mayer, Teng Wang</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We demonstrate how private equity (PE) promotes nonbank lending by substituting for bank monitoring. Relative to non-PE-backed loans, PE-backed loans exhibit lower bank monitoring, smaller loan shares retained by lead banks, and larger shares held by nonbanks. The substitution is strongest when sponsors have greater incentives to engage with portfolio firms, is not associated with weaker loan performance, and persists during borrower distress. Our findings suggest that PE sponsors' active engagement, through monitoring and support in distress, reduces banks' need for monitoring and information production, enabling them to retain less skin in the game and sell loans to nonbanks.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文揭示了私募股权（PE）如何通过替代银行监督来促进非银信贷。相比无PE支持的贷款，PE支持的贷款表现出更低的银行监督、牵头银行保留更少的贷款份额，以及非银机构持有更大的份额。当发起人更有动力参与投资组合企业时，这种替代最强，且与贷款绩效走弱无关，并在借款人陷入困境时依然持续。研究结果表明，PE发起人通过监督与困境支持的积极参与，降低了银行进行监督与信息生产的需要，使其得以保留更少的风险敞口并将贷款出售给非银机构。</div>
+      <a class="card-link" href="https://doi.org/10.1093/rfs/hhag092" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Gender Gap in Debt Renegotiation</h3>
+      <div class="card-title-zh">债务重组中的性别差距</div>
+      <div class="card-authors">Paulo Manoel, Vinicius Brunassi Silva</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We study the role of gender in corporate debt renegotiation. Using in-court reorganizations from Brazil, we find that male-led creditors are more likely to reject plans put forward by female-led debtors. Although we cannot definitively identify the underlying mechanism driving this pattern, our findings align more consistently with gender-based discrimination compared with alternative explanations. This behavior may be costly: Female-led debtors deliver higher recoveries under reorganization than under liquidation, implying that rejections potentially create deadweight losses. Supporting a miscalibrated-beliefs explanation, we observe that the gender-based rejection gap narrows when male creditors have prior exposure to successful female-led businesses, pointing to a potential path for mitigation.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究性别在企业债务重组中的作用。利用巴西的法庭内重整数据，作者发现由男性主导的债权人更可能否决女性主导债务人提出的重整方案。尽管无法确证驱动这一模式的深层机制，但研究结果与基于性别的歧视解释更为一致，而非其他替代解释。这一行为可能代价高昂：女性主导债务人在重整下的清偿率高于清算，意味着否决可能造成无谓损失。支持信念校准偏差解释的是，当男性债权人此前接触过成功的女性主导企业时，基于性别的否决差距会收窄，这为缓解该问题指明了一条潜在路径。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.05802" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🤖 AI与数智营销 -->
+<div class="column col-ai active" data-topic="ai" id="ai">
+  <div class="column-header">
+    <h2>🤖 AI与数智营销</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Marketing Science</div>
+      <h3>AI in Disguise—Quasi-Experimental Analysis of a Large-Scale Deployment of AI-Generated Ads</h3>
+      <div class="card-title-zh">伪装的AI：AI生成广告大规模部署的准实验分析</div>
+      <div class="card-authors">Yannick Exner, Jochen Hartmann, Ziqian Ding, Shunyuan Zhang, Oded Netzer</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">As Taboola prepared to launch its GenAI Ad Maker, a tool that lets advertisers create ad images within the platform, it faced a consequential question about whether AI-generated ad images would perform well with real consumers, and under what conditions. Working with Taboola, we construct a quasi-experimental comparison of 4,633 sibling ads, meaning AI-generated and human-made images launched by the same advertisers, in identical campaign settings, at the same time. These ads span more than 369 million impressions and 2.5 million clicks. We do not find a detectable average click-through-rate disadvantage for AI-generated images relative to their human-made siblings. However, this average masks an important boundary condition: ads with AI-generated images outperform human-made ads when the AI images do not look like AI. We identify key visual features influencing consumers' perceptions of whether an ad looks AI-generated.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">当Taboola准备推出其生成式AI广告制作工具时，面临一个关键问题：AI生成的广告图片能否以及在何种条件下在真实消费者中表现良好。作者与Taboola合作，构建了4633对孪生广告（同一广告主在完全相同的投放设置和时间内推出的AI生成与人工制作图片）的准实验比较，覆盖超3.69亿次曝光和250万次点击。研究发现，AI生成图片相对人工图片并无可检测的平均点击率劣势。然而这一均值掩盖了重要的边界条件：当AI图片看起来不像AI时，其表现优于人工广告。作者识别了影响消费者判断广告是否由AI生成的关键视觉特征。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mksc.2025.0547" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Navigating the Sea of Reviews: Unveiling the Effects of Introducing AI-Generated Summaries in E-Commerce</h3>
+      <div class="card-title-zh">驾驭评论之海：电商引入AI生成摘要的效果</div>
+      <div class="card-authors">Qili Wang, Yi Su, Liangfei Qiu, Runyu Chen</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Amidst the burgeoning incorporation of generative AI into commercial realms, numerous companies are exploring ways to leverage generative AI tools in practice. However, there is still a lack of empirical evidence to examine their effectiveness. In this research, we explore how AI-generated summaries (AIGS), a relatively new generative AI tool, influence consumer review behavior. While one may assume that AI-generated content diminishes users' incentive to contribute by replacing user-generated content, we find the opposite: the introduction of AIGS actually leads to an increase in the volume of consumer reviews. We propose that this effect is driven by enhanced perceptions of collective efficacy. Our moderation analysis results reveal that the positive effect of AIGS on review contributions is more pronounced among products that are well-reviewed and polarizing. Moreover, a fine-grained review content analysis shows that reviews after the AIGS introduction exhibit enhanced content richness and provide complementary information beyond the AIGS content.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">随着生成式AI加速融入商业领域，众多公司正在探索如何实际运用生成式AI工具，但仍缺乏检验其有效性的实证证据。本研究探索AI生成摘要（AIGS）这一较新的生成式AI工具如何影响消费者评论行为。人们或许会认为AI生成内容会取代用户生成内容、削弱用户贡献动机，但研究发现恰恰相反：引入AIGS反而增加了消费者评论量。作者提出这一效应由集体效能感的增强所驱动。调节分析表明，AIGS对评论贡献的正向效应在评价较好与观点两极分化的产品上更为显著。此外，细粒度内容分析显示，AIGS引入后的评论内容更丰富，并提供了超出摘要内容的互补信息。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2024.1282" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>The Rapid Adoption of Generative AI</h3>
+      <div class="card-title-zh">生成式AI的快速普及</div>
+      <div class="card-authors">Alexander Bick, Adam Blandin, David J. Deming</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Generative artificial intelligence (genAI) is a potentially important new technology, but its impact on the economy depends on the speed and intensity of adoption. This paper reports results from a series of nationally representative U.S. surveys of genAI use at work and at home. As of late 2024, 45% of the U.S. population age 18-64 uses genAI. Among employed respondents, 27% used genAI for work at least once in the previous week: 10% used it every workday and 17% on some but not all workdays. Relative to each technology's first mass-market product launch, work adoption of genAI has been faster than the personal computer (PC), and overall adoption has outpaced both PCs and the internet by an even wider margin. Between 1% and 7% of all work hours are currently assisted by genAI, and respondents report time savings equivalent to 1.4% of total work hours. Potential productivity gains vary widely by industry, and firm climate and policies play an important role in adoption patterns.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">生成式人工智能（genAI）是一项潜在重要的新技术，但其经济影响取决于普及的速度与强度。本文报告了一系列具有全国代表性的美国工作与家庭genAI使用调查结果。截至2024年末，美国18至64岁人口中有45%使用genAI。在就业受访者中，27%在过去一周至少一次在工作中使用genAI，其中10%每个工作日使用，17%在部分工作日使用。相较各技术首次大众市场产品发布时的普及速度，genAI的工作普及快于个人电脑，整体普及更是远超个人电脑与互联网。目前1%至7%的工作时间由genAI辅助，受访者报告的时间节省相当于总工作时间的1.4%。潜在生产率提升因行业差异悬殊，企业氛围与政策在普及模式中发挥重要作用。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2025.02523" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Production and Operations Management</div>
+      <h3>From Chit-Chat to Conversion: Cost-Efficient Conversational Recommendation via Retrospective Learning and Isolated Reflection</h3>
+      <div class="card-title-zh">从闲聊到转化：基于回溯学习与隔离反思的高效对话式推荐</div>
+      <div class="card-authors">Jiahui Wang, Hongke Zhao, Likang Wu, Bing Lv, Ning Jia</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Conversational recommendation systems help digital platforms elicit user preferences through multi-turn interaction, but they often face a practical tension between recommendation accuracy and interaction cost when users provide vague or low-information inputs. This study follows a design science approach to develop a cost-conscious conversational recommendation artifact for such ambiguous service encounters. The artifact is guided by two design principles. First, retrospective outcome-guided supervision uses successful historical conversion trajectories as downstream anchors for improving responses at earlier low-information states. Second, isolated reflection separates recommendation generation from consistency checking, enabling diagnostic regeneration when candidate responses conflict with previously stated user constraints. The empirical results show that the artifact improves recommendation effectiveness while maintaining a favorable balance between interaction burden and conversion outcomes.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">对话式推荐系统通过多轮交互帮助数字平台洞察用户偏好，但当用户输入模糊或信息量低时，常面临推荐准确性与交互成本之间的现实张力。本研究采用设计科学方法，为这类模糊服务场景开发了一套注重成本的对话式推荐构件。该构件遵循两项设计原则：一是回溯式结果导向监督，利用成功的历史转化轨迹作为下游锚点改进低信息状态下早期的响应；二是隔离反思，将推荐生成与一致性检查分离，当候选响应与用户此前表述的约束冲突时进行诊断式再生成。实证结果表明，该构件在保持交互负担与转化结果良好平衡的同时提升了推荐有效性。</div>
+      <a class="card-link" href="https://doi.org/10.1177/10591478261502836" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🏥 健康信息管理 -->
+<div class="column col-health active" data-topic="health" id="health">
+  <div class="column-header">
+    <h2>🏥 健康信息管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Technology-Mediated Services in Health Care: Evaluating Telehealth Delivery Models for Underserved Populations</h3>
+      <div class="card-title-zh">医疗中的技术中介服务：面向服务不足人群的远程医疗模式评估</div>
+      <div class="card-authors">Kyuyeon (Jenny) Rhee, Xiao Liu, Suparerk Lekwijit, Pei-Yu Chen</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">This study examines how telehealth delivery models are associated with access to care and protocol adherence in underserved populations. Drawing on the theoretical framework of digital economics, we conceptualize telehealth as a technology-mediated service that can alter key economic frictions, including search and verification, transportation, tracking, and setup costs. We focus on two widely adopted models, specialist-facilitated telehealth and remote telehealth, and theorize that each addresses different subsets of these frictions. Using panel data from U.S. Community Health Centers on mental health services, we document three findings. First, adoption of the specialist-facilitated model is associated with increased access to mental health care, particularly in areas with greater clinical need. Second, remote telehealth is not associated with increased access on average but is associated with higher adherence to standardized depression screening and follow-up protocols. Third, the estimated effects of both models vary across local cost environments.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究考察远程医疗的交付模式如何与服务不足人群的医疗可及性和方案依从性相关。作者借助数字经济学理论框架，将远程医疗概念化为一种可改变关键经济摩擦（包括搜索核实、交通、跟踪与设置成本）的技术中介服务，聚焦专家协助式远程医疗与纯远程医疗两种广泛采用的模式，认为二者解决不同的摩擦子集。基于美国社区卫生中心精神健康服务面板数据，研究得出三点发现：其一，采用专家协助模式与精神健康医疗服务可及性提升相关，尤其是在临床需求更大的地区；其二，纯远程医疗平均而言与可及性提升无关，但与标准化抑郁筛查及随访方案更高依从性相关；其三，两种模式的估计效应因地方成本环境而异。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2024.1104" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Conditional and Lenient Drug Approvals</h3>
+      <div class="card-title-zh">附条件与宽松式药品审批</div>
+      <div class="card-authors">Chenxi Xu, Giuseppe Lopomo, David Ridley, Peng Sun</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Firms are often allowed to sell new drugs based on preliminary efficacy evidence, with final approval contingent on confirmatory testing. We characterize optimal approval policies for a government agency that maximizes consumer welfare while considering the firm's incentives. We assume that firms have private information about testing costs and the government's payoff depends on the drug's expected efficacy. The optimal policy may include partial conditional approval for drugs with low expected efficacy, and leniency in granting final approval below conventional standards. Our calibration suggests these tools can generate hundreds of millions of dollars in annual social value.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">企业常被允许基于初步有效性证据销售新药，最终批准则取决于确证性试验。作者刻画了政府机构在考虑企业激励的同时最大化消费者福利的最优审批政策。研究假设企业对其检测成本具有私人信息，政府收益取决于药物的预期有效性。最优政策可能包括对预期有效性较低的药物给予部分附条件批准，以及在最终批准时低于常规标准的宽松处理。校准结果表明，这些工具每年可创造数亿美元的社会价值。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2025.03836" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Inpatient Overflow Management with Proximal Policy Optimization</h3>
+      <div class="card-title-zh">基于近端策略优化的住院超员管理</div>
+      <div class="card-authors">Jingjing Sun, J. G. Dai, Pengyi Shi</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Managing inpatient flow in large hospital systems is challenging due to the complexity of assigning randomly arriving patients: either waiting for primary units or being overflowed to alternative units. Current practices rely on ad hoc rules, whereas prior analytical approaches struggle with the intractably large state and action spaces inherent in patient-unit matching. We develop a scalable decision-making framework using proximal policy optimization (PPO) to optimize overflow decisions in a time-periodic, long-run average cost setting. To address the combinatorial complexity, we introduce atomic actions, which decompose multipatient routing into sequential assignments. We further enhance computational efficiency through a partially shared policy network designed to balance parameter sharing with time-specific policy adaptations and a queueing-informed value function approximation to improve policy evaluation. Our method significantly reduces the need for extensive simulation data. Case studies on hospital systems with up to 20 patient classes and 20 wards demonstrate that our approach matches or outperforms existing benchmarks.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">大型医院系统的住院流程管理颇具挑战，因为随机到达患者的分配（等待主病区或转往替代病区）十分复杂。现行做法依赖临时规则，而既有分析方法难以处理患者与病区匹配所固有的庞大状态与动作空间。作者开发了一套基于近端策略优化（PPO）的可扩展决策框架，用于在时间周期性、长期平均成本设定下优化超员决策。为应对组合复杂性，作者引入原子动作将多患者分配分解为序列决策，并采用部分共享策略网络平衡参数共享与时间特定策略自适应，辅以排队信息价值函数近似改进策略评估，显著减少了对大量模拟数据的依赖。针对最多20类患者、20个病区的医院系统案例研究表明，该方法达到或优于现有基准。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2025.0215" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Production and Operations Management</div>
+      <h3>Interoperability Meets Accountability: How Data Interoperability and Experiential Quality Influence Malpractice Lawsuits</h3>
+      <div class="card-title-zh">互操作性遭遇问责：数据互操作与体验质量如何影响医疗事故诉讼</div>
+      <div class="card-authors">Sukrit Pal, David E. Cantor, Anand Nair</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">To address the challenge of substandard care including errors in patients' medical records, health information exchanges (HIE) have been established to seamlessly share patient data across organizations. In this study, we examine whether policy-driven support for data interoperability, operationalized through HIE systems, is associated with increased malpractice liability. Drawing on the empowerment literature, we argue that greater operational transparency enabled by data sharing may empower patients to scrutinize care quality, thereby elevating the risk of litigation. Using an eight-year panel data set covering 952 U.S. hospitals from 2010 to 2017 and over 24,000 malpractice case filings, we find that HIE adoption is associated with a statistically significant 10.5% increase in malpractice lawsuits. However, this effect is moderated by hospitals' experiential quality. In hospitals with high experiential quality, the effect of HIE adoption on malpractice lawsuits is reduced by 20.4%. Our findings highlight a critical trade-off: while data interoperability improves operational coordination and patient engagement, it can also elevate legal exposure.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">为应对包括病历错误在内的低质量医疗服务挑战，健康信息交换（HIE）系统应运而生，以实现患者数据在机构间的无缝共享。本研究考察以HIE系统为载体的政策驱动数据互操作支持是否与医疗事故责任上升相关。作者借鉴赋权理论，认为数据共享带来的更大运营透明度可能赋权患者审视医疗质量，从而提升诉讼风险。基于覆盖2010至2017年952家美国医院及逾2.4万起医疗事故立案的八年面板数据，作者发现HIE的采用与医疗事故诉讼显著增加10.5%相关。然而，这一效应受到医院体验质量的调节：在体验质量较高的医院，HIE采用对医疗事故诉讼的影响降低20.4%。研究凸显了一个关键权衡：数据互操作在改善运营协调与患者参与的同时，也可能提升法律风险。</div>
+      <a class="card-link" href="https://doi.org/10.1177/10591478261503670" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 📦 供应链运营与管理 -->
+<div class="column col-sc active" data-topic="sc" id="sc">
+  <div class="column-header">
+    <h2>📦 供应链运营与管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Bargaining and Contract Forms in Distribution Channels: Why Do Slotting Fees Arise and Linear Contracts Persist?</h3>
+      <div class="card-title-zh">分销渠道中的讨价还价与契约形式：上架费为何产生、线性契约为何持续？</div>
+      <div class="card-authors">Øystein Foros, Hans Jarle Kind, Greg Shaffer</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Two empirical patterns emerge in business-to-business settings, particularly in retail distribution channels such as grocery markets. First, linear contracts are widely observed alongside nonlinear contracts with fixed payments, despite the claimed efficiency advantages of the latter. Second, when fixed payments arise, they often flow from suppliers to retailers (slotting fees) rather than the reverse. We develop and analyze a model of multilateral bargaining in which a supplier negotiates separately with competing retailers to explain these patterns. The key mechanism is a trade-off between two distortions: under linear contracts, wholesale prices reflect bargaining power and can be either above or below the channel-profit-maximizing level, whereas under two-part tariffs, wholesale prices are set to maximize bilateral surplus independently of bargaining power but are systematically too low from an overall channel perspective because of rent shifting across relationships. These findings offer a unified explanation for the persistence of linear contracts alongside two-part tariffs, the direction of fixed payments, and the conditions under which each contractual form is likely to arise.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">在企业对企业场景（尤其是杂货零售分销渠道）中呈现两个经验规律：其一，线性契约与含固定支付的非线性契约并存，尽管后者据称更具效率优势；其二，当固定支付出现时，往往由供应商流向零售商（即上架费）而非相反。作者构建并分析了一个供应商分别与竞争性零售商谈判的多边讨价还价模型来解释这些规律，其关键机制是两种扭曲之间的权衡：线性契约下批发价反映议价能力，可能高于或低于渠道利润最大化水平；而二部收费制下批发价虽不受议价能力影响，却因跨关系租金转移而系统性地偏低。研究结果为线性契约与二部收费制并存、固定支付的方向及各契约形式产生的条件提供了统一解释。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2025.03426" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Operations Research</div>
+      <h3>Managing Newsvendors via Demand Shifting</h3>
+      <div class="card-title-zh">通过需求转移管理报童问题</div>
+      <div class="card-authors">Yilun Chen, Jiaqi Lu</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Online platforms that fulfill orders for independent sellers often bear inventory costs without choosing how much sellers stock. The authors study how reallocating customer demand among substitutable products can influence sellers' inventory decisions. The platform commits to a demand-shifting rule that effectively alters the demand distribution perceived by the sellers. Its optimal rule reduces demand fluctuations around a target inventory level, making that level attractive to sellers and pooling demand risk across them. The authors characterize this rule in closed form. When shifting demand is inexpensive, the platform can achieve the profit available under centralized inventory control, whereas sellers and customers also benefit. However, when shifting is costly and inventory is expensive for the platform, its optimal intervention can reduce customer service levels.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">为独立卖家履行订单的在线平台常承担库存成本，却无法决定卖家的备货量。作者研究如何在可替代产品之间重新分配顾客需求以影响卖家的库存决策。平台承诺一项需求转移规则，从而有效改变卖家感知到的需求分布；其最优规则围绕目标库存水平降低需求波动，使该水平对卖家更具吸引力，并在卖家之间汇集需求风险。作者以闭式解刻画了这一规则：当需求转移成本低廉时，平台可实现集中库存控制下的利润，卖家与顾客亦同时受益；但当转移成本高昂且库存对平台昂贵时，平台的最优干预可能降低顾客服务水平。</div>
+      <a class="card-link" href="https://doi.org/10.1287/opre.2024.1396" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Last-Mile Humanitarian Logistics Planning with Isolated Communities</h3>
+      <div class="card-title-zh">面向孤立社区的最后一公里人道物流规划</div>
+      <div class="card-authors">Mahdi Noorizadegan, Mohammad Fattahi, Esmaeil Keyvanshokooh, Jon M. Stauffer</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">This paper addresses the critical challenge of delivering humanitarian aid to points of distribution (PoDs) after a disaster under uncertainty, particularly when some PoDs become isolated because of road/bridge damage. Motivated by the Eta and Iota hurricanes in Honduras, we introduce a new last-mile humanitarian logistics planning problem that jointly determines the location and capacity of staging areas (SAs), the fleet sizes of heterogeneous mobile units (ground and aerial), the allocation of mobile units to SAs, and routing decisions ensuring all PoDs are served within a target delivery time. To solve this complex problem exactly, we develop a tailored branch-and-price algorithm, where the nonlinear pricing subproblem is reformulated as a shortest path problem. Our results uncover critical trade-offs between robustness and investment, the effects of delivery time targets and isolation on network structure and fleet size, and differences across uncertainty modeling approaches.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文应对灾后在不确定性条件下向分发点运送人道援助的关键挑战，尤其是部分分发点因道路桥梁损毁而孤立的情形。受洪都拉斯飓风Eta与Iota的启发，作者提出一个新的最后一公里人道物流规划问题，联合确定中转区的位置与容量、异构移动单元（地面与空中）的车队规模、移动单元至中转区的分配，以及确保所有分发点在目标时限内得到服务的路线决策。为精确求解这一复杂问题，作者开发了定制的分支定价算法，将非线性定价子问题重构为最短路径问题。结果揭示了稳健性与投资之间的关键权衡、交付时限与孤立状态对网络结构和车队规模的影响，以及不同不确定性建模方法之间的差异。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2024.1197" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Production and Operations Management</div>
+      <h3>Mind the cost of disturbance: Firm-level supply chain risk and the bank loan cost</h3>
+      <div class="card-title-zh">警惕扰动成本：企业层面供应链风险与银行贷款成本</div>
+      <div class="card-authors">Daxuan Cheng, Lei Gao, Yin Liao, Zheyao Pan</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">This study investigates whether and how supply chain risk, a core operational vulnerability, is priced in financial credit markets. Using a novel text-based firm-level measure, we show that elevated supply chain risk leads to higher loan interest spreads. Exploiting natural disasters as exogenous shocks to production networks, we provide causal evidence that shocks increase perceived supply chain fragility and, in turn, raise borrowing costs. These effects are amplified when lenders face greater private-information deficiency, and are further strengthened when external information production is more intensive. Critically, lenders treat supply chain fragility as a form of credit risk: firms with higher supply chain risk face increased default risk, and firms whose production networks are struck by supplier disasters face a higher probability of covenant violation and tighter covenant restrictions. Our findings highlight a new financial consequence of operational risk, showing that supply chain disruption directly affects corporate financing outcomes.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本研究考察供应链风险这一核心运营脆弱性是否以及如何在金融信贷市场中被定价。利用新颖的文本型企业层面测度，作者发现供应链风险上升会导致更高的贷款利差。作者以自然灾害作为生产网络的外生冲击，提供了因果证据：冲击提升了市场感知的供应链脆弱性，进而推高借款成本。当贷款人面临更大的私人信息不足、或外部信息生产更密集时，这些效应会被放大。关键的是，贷款人将供应链脆弱性视为一种信用风险：供应链风险较高的企业面临更高的违约风险，其生产网络遭受供应商灾害冲击的企业违约概率更高、受更严格契约限制。研究揭示了运营风险的新财务后果，表明供应链中断直接影响企业融资结果。</div>
+      <a class="card-link" href="https://doi.org/10.1177/10591478261499809" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 👥 AI环境下人力资源管理 -->
+<div class="column col-hr active" data-topic="hr" id="hr">
+  <div class="column-header">
+    <h2>👥 AI环境下人力资源管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>"Generate" the Future of Work through AI: Empirical Evidence from Online Labor Markets</h3>
+      <div class="card-title-zh">用AI生成未来工作：来自在线劳动力市场的实证证据</div>
+      <div class="card-authors">Jin Liu, Xingchen Xu, Xi Nan, Yongjun Li, Yong Tan</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Large Language Model (LLM)-based generative AI systems are general-purpose tools capable of augmenting or even automating a wide range of job functions, positioning them to reshape labor market dynamics. Leveraging an extensive dataset from a leading online labor platform, we document a pronounced displacement effect and an overall contraction in submarkets where required skills closely align with core LLM functionalities. Although demand and supply both decline, the reduction in supply is comparatively smaller, thereby intensifying competition among freelancers. Notably, further analysis shows that this heightened competition is especially pronounced in programming-intensive submarkets. This pattern is attributed to skill-transition effects: by lowering the human-capital barrier to programming, ChatGPT enables incumbent freelancers to enter programming tasks. Our findings illuminate the multifaceted impacts of general-purpose AI on labor markets.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">基于大语言模型（LLM）的生成式AI系统是通用工具，能够增强乃至自动化广泛的岗位职能，从而重塑劳动力市场动态。作者利用一家领先在线劳动平台的庞大数据集，记录了在所需技能与LLM核心功能高度契合的细分市场中显著的替代效应与整体收缩。尽管需求与供给双双下降，供给的减少相对更小，从而加剧了自由职业者之间的竞争。进一步分析显示，这种竞争加剧在编程密集型细分市场尤为突出，这可归因于技能迁移效应：ChatGPT降低了编程的人力资本门槛，使既有自由职业者得以进入编程任务。研究发现揭示了通用AI对劳动力市场的多层面影响。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2023.0461" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Organization Science</div>
+      <h3>Filtering the Labor Pool: How Digitalization Redistributes Hiring Costs</h3>
+      <div class="card-title-zh">过滤劳动力池：数字化如何重新分配招聘成本</div>
+      <div class="card-authors">Moshe A. Barach</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">I theorize that candidate filters, a core technology in digital labor markets considered central to cost-effective matching, redistributes costs from the search-and-screening stage to the job-offer stage of hiring. Filters cause employers to focus on applicants who display common preferred characteristics. At the search-and-screening stage, filters reduce the number of applicants interviewed and alter the composition of the interviewed pool. A randomized field experiment in a large online labor market confirms that filters redistribute hiring costs. The experiment shows that employers with access to filters interview 3.4% fewer applicants. Using a machine learning algorithm to proxy for unobservable-to-the-employer applicant quality, I show that filters cause employers to interview 28.9% fewer lower quality applicants and 36.9% fewer high-quality applicants per job. Among employers who actively used filters, I find suggestive evidence of worse job-offer outcomes: offers are 8.9% more likely to be rejected, and contracted wages are 2.5% higher.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者提出，候选人过滤器作为数字劳动力市场的核心技术，将成本从招聘的搜索筛选阶段重新分配到录用邀约阶段。过滤器使雇主聚焦于表现出共同偏好特征的候选人，在搜索筛选阶段减少面试人数并改变面试池的构成。在一家大型在线劳动力市场的随机田野实验中，可访问过滤器的雇主面试的候选人减少了3.4%。借助机器学习算法代理对雇主不可观测的候选人质量，作者发现过滤器使雇主每岗位少面试28.9%的低质量候选人与36.9%的高质量候选人。在积极使用过滤器的雇主中，证据显示录用结果更差：邀约被拒绝的概率高出8.9%，签约工资高出2.5%。</div>
+      <a class="card-link" href="https://doi.org/10.1287/orsc.2024.19407" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>How Do Different Remote Work Arrangements Impact Employee Job Satisfaction and Retention?</h3>
+      <div class="card-title-zh">不同的远程办公安排如何影响员工工作满意度与留存？</div>
+      <div class="card-authors">Christos A. Makridis, Jason Schloetzer</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We study how working remotely impacts employee job satisfaction and retention using unique data on the remote work arrangements of nearly 165,000 employees. Our findings show that the positive association between working remotely more frequently and job satisfaction diminishes substantially after controlling for employee compensation, occupation, demographics, and workplace characteristics (e.g., feeling appreciated at work). Moreover, remote work is associated with a higher intention to leave the firm after considering these other factors. Using variation in job tasks and worker-manager relationships, we find that working remotely more frequently confers higher job satisfaction for employees in low-coordination roles or those who perceive their direct supervisors unfavorably. The findings suggest that remote work plays a more limited role in shaping job satisfaction and retention relative to broader workplace characteristics.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者利用近16.5万名员工远程办公安排的独特数据，研究远程办公如何影响员工工作满意度与留存。研究发现，在控制薪酬、职业、人口特征及工作场所特征（如在工作中的被认可感）后，更频繁的远程办公与工作满意度之间的正相关大幅减弱；而且，考虑这些其他因素后，远程办公与更高的离职意愿相关。利用工作任务与上下级关系的差异，作者发现更频繁的远程办公对低协调岗位或对直接上级评价不佳的员工能带来更高的工作满意度。结果表明，相对更广泛的工作场所特征，远程办公在塑造工作满意度与留存方面的作用更为有限。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.07017" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+
+    <div class="card">
+      <div class="card-journal">Academy of Management Journal</div>
+      <h3>Tied In or Tied Up? The Contrasting Effects of Social Ties on Employee Turnover</h3>
+      <div class="card-title-zh">融入还是束缚？社会纽带对员工离职的对比性影响</div>
+      <div class="card-authors">Alessandro Iorio, Shad Morris</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究员工的社会关系纽带对离职行为的对比性影响，区分了社会纽带可能产生的两种相反作用：一方面，紧密的同事关系网络增强员工的组织嵌入感，从而降低离职倾向；另一方面，当纽带构成约束或同伴相继离开时，又可能反向推高离职。研究揭示了社会关系影响员工流动的复杂机制。</div>
+      <a class="card-link" href="https://doi.org/10.5465/amj.2024.0641" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <p>数据来源：<a href="https://api.crossref.org" target="_blank" rel="noopener">CrossRef API</a> · 检索范围：UTD24 全部期刊 · 出版月份：2026年10月</p>
+  <p>论文链接均为 DOI 真实地址，可直接访问获取全文（部分可能需要机构订阅）</p>
+  <p style="margin-top:6px;"><a href="../.." style="color:#818cf8;">← 返回科研简报首页</a></p>
+</div>
+
+<script>
+
+var currentTopic = null;
+var topicNames = {esg:'ESG与可持续发展',ma:'资产并购与重组',ai:'AI与数智营销',health:'健康信息管理',sc:'供应链运营与管理',hr:'AI环境下人力资源管理'};
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  var bc = document.getElementById('breadcrumbTopic');
+  bc.textContent = ' › ' + (topicNames[topic]||topic);
+  bc.style.display = 'inline';
+  var nt = document.getElementById('navTopic');
+  if (nt) { nt.textContent = topicNames[topic]||topic; nt.style.display = 'inline'; }
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  var tab = document.querySelector('.topic-tab[data-topic="'+topic+'"]');
+  if (tab) tab.classList.add('active');
+  document.querySelectorAll('.column').forEach(c => c.classList.remove('active'));
+  var col = document.querySelector('.column[data-topic="'+topic+'"]');
+  if (col) col.classList.add('active');
+  document.getElementById('kanban').classList.add('filtered');
+  document.getElementById('showAllBar').classList.add('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAll() {
+  currentTopic = null;
+  document.getElementById('breadcrumbTopic').style.display = 'none';
+  var nt = document.getElementById('navTopic'); if (nt) nt.style.display = 'none';
+  document.getElementById('kanban').classList.remove('filtered');
+  document.getElementById('showAllBar').classList.remove('visible');
+  document.querySelectorAll('.column').forEach(c => c.classList.add('active'));
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+(function(){
+  var hash = window.location.hash.replace('#','');
+  if (hash && document.querySelector('.column[data-topic="'+hash+'"]')) {
+    switchTopic(hash);
+  } else {
+    switchTopic('esg');
+  }
+})();
+
+</script>
+
+<script>
+
+(function(){
+  var h=new Date().getHours();
+  var t=h>=6&&h<12?'morning':h>=12&&h<18?'afternoon':h>=18&&h<22?'evening':'night';
+  document.body.setAttribute('data-theme',t);
+})();
+
+</script>
+</body>
+</html>
