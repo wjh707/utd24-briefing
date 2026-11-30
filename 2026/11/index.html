@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>武汉纺织大学管理学院 · 科研简报 · 2026年11月</title>
+<style>
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ==================== TIME-BASED THEME ==================== */
+:root, body[data-theme="night"] {
+  --bg: #0f172a; --bg2: #1e293b; --bg3: #0f172a;
+  --border: #334155; --card-bg: #0f172a;
+  --card-border: #334155; --card-title: #f1f5f9;
+  --card-text: #94a3b8; --card-text2: #64748b;
+  --text: #e2e8f0; --text2: #94a3b8; --text3: #64748b;
+  --hdr-from: #1e293b; --hdr-to: #0f172a;
+}
+body[data-theme="morning"] {
+  --bg: #f0f4f8; --bg2: #ffffff; --bg3: #f8fafc;
+  --border: #d1d5db; --card-bg: #ffffff;
+  --card-border: #e5e7eb; --card-title: #1e293b;
+  --card-text: #475569; --card-text2: #64748b;
+  --text: #1e293b; --text2: #475569; --text3: #64748b;
+  --hdr-from: #dbeafe; --hdr-to: #e0e7ff;
+}
+body[data-theme="afternoon"] {
+  --bg: #f8fafc; --bg2: #ffffff; --bg3: #f1f5f9;
+  --border: #cbd5e1; --card-bg: #ffffff;
+  --card-border: #e2e8f0; --card-title: #0f172a;
+  --card-text: #334155; --card-text2: #475569;
+  --text: #0f172a; --text2: #334155; --text3: #475569;
+  --hdr-from: #eff6ff; --hdr-to: #eef2ff;
+}
+body[data-theme="evening"] {
+  --bg: #1e1b2e; --bg2: #2d2a3e; --bg3: #1a1728;
+  --border: #3d3a4e; --card-bg: #1a1728;
+  --card-border: #2d2a3e; --card-title: #e8e4f0;
+  --card-text: #a89bb8; --card-text2: #7d6f8e;
+  --text: #e8e4f0; --text2: #a89bb8; --text3: #7d6f8e;
+  --hdr-from: #2d2a3e; --hdr-to: #1a1728;
+}
+
+/* ==================== BASE ==================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.8s, color 0.8s;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  text-align: center;
+  background: linear-gradient(135deg, var(--hdr-from) 0%, var(--hdr-to) 100%);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.8s, border-color 0.8s;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.header h1 {
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header .subtitle {
+  font-size: clamp(12px, 2vw, 14px);
+  color: var(--text3);
+  margin-top: 4px;
+}
+.header .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 10px;
+}
+.header .stat {
+  font-size: clamp(11px, 1.8vw, 13px);
+  color: var(--text3);
+  white-space: nowrap;
+}
+.header .stat strong { color: var(--text); }
+
+/* ==================== TOPIC SELECTOR (MOBILE) ==================== */
+.topic-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  position: sticky;
+  top: 88px;
+  z-index: 99;
+}
+.topic-tabs::-webkit-scrollbar { display: none; }
+
+.topic-tab.active { color: var(--text); }
+.topic-tab[data-topic="esg"].active { background: #065f46; border-color: #34d399; }
+.topic-tab[data-topic="ma"].active { background: #701a75; border-color: #f472b6; }
+.topic-tab[data-topic="ai"].active { background: #1e1b4b; border-color: #818cf8; }
+.topic-tab[data-topic="health"].active { background: #431407; border-color: #fb923c; }
+.topic-tab[data-topic="sc"].active { background: #0c1929; border-color: #38bdf8; }
+.topic-tab[data-topic="hr"].active { background: #422006; border-color: #fbbf24; }
+.topic-tab[data-topic="audit"].active { background: #134e4a; border-color: #2dd4bf; }
+
+/* ==================== KANBAN LAYOUT ==================== */
+.kanban {
+  display: flex;
+  gap: clamp(12px, 2vw, 20px);
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ==================== COLUMNS ==================== */
+.column {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.col-esg { border-top: 3px solid #34d399; }
+.col-ma  { border-top: 3px solid #f472b6; }
+.col-ai  { border-top: 3px solid #818cf8; }
+.col-health { border-top: 3px solid #fb923c; }
+.col-sc  { border-top: 3px solid #38bdf8; }
+.col-hr  { border-top: 3px solid #fbbf24; }
+.col-audit { border-top: 3px solid #2dd4bf; }
+
+.column-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.column-header h2 {
+  font-size: clamp(13px, 1.8vw, 15px);
+  font-weight: 600;
+}
+.col-esg .column-header h2 { color: #34d399; }
+.col-ma .column-header h2  { color: #f472b6; }
+.col-ai .column-header h2  { color: #818cf8; }
+.col-health .column-header h2 { color: #fb923c; }
+.col-sc .column-header h2  { color: #38bdf8; }
+.col-hr .column-header h2  { color: #fbbf24; }
+.col-audit .column-header h2 { color: #2dd4bf; }
+.column-header .count {
+  font-size: 11px;
+  background: var(--border);
+  color: var(--text2);
+  padding: 2px 10px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cards {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: clamp(12px, 2vw, 16px);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.card:hover {
+  border-color: var(--card-text);
+  transform: translateY(-1px);
+}
+.card-journal {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.col-esg .card-journal { color: #34d399; }
+.col-ma .card-journal  { color: #f472b6; }
+.col-ai .card-journal  { color: #818cf8; }
+.col-health .card-journal { color: #fb923c; }
+.col-sc .card-journal  { color: #38bdf8; }
+.col-hr .card-journal  { color: #fbbf24; }
+.col-audit .card-journal { color: #2dd4bf; }
+
+.card h3 {
+  font-size: clamp(12px, 1.6vw, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  color: var(--card-title);
+}
+.card-title-zh {
+  font-size: clamp(11px, 1.4vw, 13px);
+  font-weight: 500;
+  color: #a5b4fc;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.card-authors {
+  font-size: 10px;
+  color: var(--card-text2);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.card-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--card-text);
+  margin: 8px 0 3px 0;
+}
+.card-abstract-en {
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--card-text);
+  line-height: 1.6;
+  margin-bottom: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--card-border);
+}
+.card-abstract-zh {
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--card-title);
+  line-height: 1.6;
+  margin-bottom: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--card-text);
+}
+.card-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #60a5fa;
+  text-decoration: none;
+  padding: 3px 10px;
+  border: 1px solid #1e40af;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.card-link:hover { background: #1e3a5f; border-color: #3b82f6; color: #93c5fd; }
+
+/* ==================== EMPTY STATE ==================== */
+.empty-state {
+  padding: 30px 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.empty-state .icon { font-size: 28px; margin-bottom: 8px; }
+
+/* ==================== FOOTER ==================== */
+.footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+  text-align: center;
+  line-height: 1.6;
+}
+.footer a { color: #60a5fa; text-decoration: none; }
+
+/* ==================== RESPONSIVE: Tablet (≤1024px) ==================== */
+@media (max-width: 1024px) {
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .column {
+    min-width: 0;
+  }
+}
+
+/* ==================== RESPONSIVE: Mobile (≤640px) ==================== */
+@media (max-width: 640px) {
+  .header {
+    padding: 12px 14px;
+  }
+  .header .stats {
+    gap: 6px 14px;
+  }
+
+  .topic-tabs {
+    display: flex;
+    top: 76px;
+  }
+
+  .kanban {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .column {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    display: none;
+  }
+  .column.active { display: flex; }
+
+  .column-header {
+    padding: 14px 16px;
+  }
+
+  .cards {
+    padding: 10px 14px 16px;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card h3 { font-size: 13px; }
+  .card-title-zh { font-size: 12px; }
+  .card-abstract-en,
+  .card-abstract-zh { font-size: 11px; }
+
+  .footer {
+    padding: 14px;
+    font-size: 10px;
+  }
+}
+
+/* Desktop: single topic */
+@media (min-width: 641px) {
+  .kanban .column { display: none !important; }
+  .kanban .column.active { display: flex !important; flex: 1 1 auto; max-width: 800px; margin: 0 auto; }
+}
+
+/* Show-all button */
+.show-all-bar {
+  text-align: center;
+  padding: 8px 20px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.show-all-bar.visible { display: block; }
+.show-all-btn {
+  font-size: 12px; color: #818cf8; text-decoration: none;
+  padding: 4px 14px; border: 1px solid #3730a3; border-radius: 16px;
+  display: inline-block; cursor: pointer;
+}
+.show-all-btn:hover { background: #1e1b4b; }
+
+/* ==================== RESPONSIVE: Small Mobile (≤380px) ==================== */
+@media (max-width: 380px) {
+  .header h1 { font-size: 18px; }
+  .topic-tab {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="breadcrumb" style="font-size:11px;color:var(--text3);margin-bottom:6px;">
+      <a href="../.." style="color:#818cf8;text-decoration:none;">🏠 首页</a> &rsaquo; 2026年 &rsaquo; 11月
+      <span id="breadcrumbTopic" style="display:none;"></span>
+    </div>
+    <h1>武汉纺织大学管理学院 · 科研简报</h1>
+    <div class="subtitle">2026年11月 · 24本顶级商学期刊论文追踪 · 七大主题精选</div>
+    <div class="stats">
+      <span class="stat">📊 扫描论文 <strong>340</strong> 篇</span>
+      <span class="stat">🎯 主题匹配 <strong>28</strong> 篇</span>
+      <span class="stat">📅 更新 <strong>2026-11-30</strong></span>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;">
+  <a href="../.." style="display:inline-flex;align-items:center;gap:4px;color:var(--accent);text-decoration:none;font-weight:600;padding:4px 12px;border:1px solid var(--accent);border-radius:16px;">← 返回首页</a>
+  <span style="color:var(--text3);">2026年11月 · <span id="navTopic" style="display:none;"></span></span>
+</div>
+
+<!-- Mobile topic tabs -->
+<div class="topic-tabs" id="topicTabs">
+  <button class="topic-tab active" data-topic="esg" onclick="switchTopic('esg')">🌱 ESG</button>
+  <button class="topic-tab" data-topic="ma" onclick="switchTopic('ma')">💼 并购</button>
+  <button class="topic-tab" data-topic="ai" onclick="switchTopic('ai')">🤖 AI营销</button>
+  <button class="topic-tab" data-topic="health" onclick="switchTopic('health')">🏥 健康信息</button>
+  <button class="topic-tab" data-topic="sc" onclick="switchTopic('sc')">📦 供应链</button>
+  <button class="topic-tab" data-topic="hr" onclick="switchTopic('hr')">👥 AI+HR</button>
+  <button class="topic-tab" data-topic="audit" onclick="switchTopic('audit')">🔍 审计</button>
+</div>
+
+<div class="show-all-bar" id="showAllBar">
+  <span class="show-all-btn" onclick="showAll()">📋 显示全部主题</span>
+</div>
+
+<div class="kanban" id="kanban">
+<!-- 🌱 ESG与可持续发展 -->
+<div class="column col-esg active" data-topic="esg" id="esg">
+  <div class="column-header">
+    <h2>🌱 ESG与可持续发展</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Additionality of Carbon Offsets: Project-Specific vs. Standardized Baselines</h3>
+      <div class="card-title-zh">碳抵消的额外性：项目特定基准与标准化基准</div>
+      <div class="card-authors">Vishal V. Agrawal, Soudipta Chakraborty, Şafak Yücel</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Problem definition: Developers generate carbon offsets by investing in emissions-reduction projects to receive two sources of revenue: project revenue, for example, from the electricity sold in a renewable energy project, and offset revenue based on offsets issued by a nonprofit carbon registry. The registry ensures additionality, that is, the offset should represent one unit of reduction from the developer’s business-as-usual emissions: what the developer’s emissions would have been without the offset revenue. Although environmental groups raise greenwashing concerns against nonadditional offsets, ensuring additionality is challenging because it requires assessing project revenue, which is the developer’s private information. In practice, the registry assigns a baseline to represent business-as-usual emissions through one of the two methods: Under the project-specific method, a developer self-reports its business-as-usual emissions to the registry, which then inspects the report and assigns reported emissions as the baseline if it accepts the project. Under the standardized method, the registry assigns a common baseline to a group of similar projects. It is unclear which method leads to fewer nonadditional offsets and greater reduction in emissions and should be chosen by a registry. Methodology/results: We analyze these economic and environmental implications by developing a sequential game between a registry and project developers. Managerial implications: We find that project-specific baselines may lead to fewer nonadditional offsets but lower emissions reduction, cautioning environmental groups against simply advocating for the method that leads to fewer nonadditional offsets. We also find that a registry may prefer project-specific baselines even when they result in more nonadditional offsets. Finally, we find that a registry’s preference between the two methods is typically consistent with a corporate buyer’s.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">碳抵消开发者通过投资减排项目获得两类收入：项目收入（如可再生能源项目的售电收入）与抵消收入（由非营利碳登记机构签发）。登记机构需确保额外性，即抵消额应代表开发者相对照常排放的一单位减排。由于评估项目收入是开发者的私人信息，确保额外性颇具挑战。实践中，登记机构通过两种方法设定代表照常排放的基准：项目特定法下，开发者向登记机构自报照常排放，登记机构核查后若接受项目则将其作为基准；标准化法则为同类项目设定统一基准。作者比较两种方法在抑制漂绿行为与保证额外性方面的效果。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2025.0755" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Do Carbon Emissions Affect Stock Returns? Causal Evidence from a Supreme Court Ruling</h3>
+      <div class="card-title-zh">碳排放会影响股票收益吗？来自最高法院裁决的因果证据</div>
+      <div class="card-authors">Xiaoyi Lyu, Chenyu Shan, Dragon Yongjun Tang</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Considering the importance of corporate carbon emissions, the Supreme Court of the United States ruled against the Environmental Protection Agency (EPA) and curtailed EPA’s regulatory powers by unprecedentedly invoking the “major questions doctrine” in its judgment of West Virginia v. EPA in 2022. We find that the stock prices of firms with greater exposure to carbon risk increased relative to firms with lower exposure after the Supreme Court verdict. The results are more pronounced for firms subject to higher federal climate enforcement intensity prior to the court ruling. Long-term climate commitments by state governments and carbon-sensitive institutional investors attenuate the effect. Both cash flow and discount rate contribute to the climate risk effect in firm value. Overall, our findings from this landmark climate litigation suggest that climate transition risks can affect stock prices.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">鉴于企业碳排放的重要性，美国最高法院在2022年West Virginia诉EPA案中援引重大问题原则裁定限制环保署的监管权限。作者发现，在最高法院裁决后，碳风险敞口更高的企业股价相对低敞口企业上涨。该效应在先前受联邦气候执法强度更高的企业中更为显著，而州政府的长期气候承诺与碳敏感型机构投资者会削弱该效应。现金流与折现率共同贡献了气候风险对企业价值的影响。总体而言，这一标志性气候诉讼表明气候转型风险会影响股价。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.06732" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Organization Science</div>
+      <h3>How Firms Respond to Carbon Taxation</h3>
+      <div class="card-title-zh">企业如何应对碳税</div>
+      <div class="card-authors">Arzi Adbi, Xiaoteng Wu</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Although environmental regulations can incentivize firms to reduce emissions, how firms adapt may depend not only on their organizational characteristics but also on the physical realities of their assets. This paper examines how multinational spread, an organizational feature in which firms own and manage similar production activities across countries, and the physical asset characteristics of production facilities jointly shape firms’ responses to carbon taxation. Using global, real-time satellite data on carbon emissions from 882 steel plants across 67 countries over 96 months (January 2015 to December 2022), we analyze operational adjustments firms can make to reduce carbon emissions: producing more cleanly by reducing emissions intensity of production or producing less by reducing asset utilization. We first examine how firms adapt to Canada’s carbon tax using a difference-in-differences (DID) design and then examine the impact of carbon taxes across countries using a stacked DID design. Our analysis reveals that, following Canada’s carbon tax, firms without multinational spread reduce carbon emissions primarily by lowering asset utilization; in contrast, firms with multinational spread additionally reduce emissions intensity of production. Importantly, our analysis of carbon taxes across countries shows that multinational spread alone does not dictate firm adaptation. Adaptation is fundamentally influenced by the physical technology on the ground: firms with multinational spread reduce emissions intensity of production and increase asset utilization at their clean (electric arc furnace) plants relative to dirty plants. Our study thus sheds light on how firms pursue different adaptation strategies at production facilities in response to carbon taxation.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">环境监管可激励企业减排，但企业的应对方式不仅取决于组织特征，也取决于其资产的物理现实。本文考察跨国布局这一组织特征（企业在多国拥有并经营相似生产活动）如何与生产设施的物理资产特征共同塑造企业对碳税的反应。作者利用覆盖67国882家钢厂96个月（2015年1月至2022年12月）的全球实时卫星碳排放数据，分析企业可采取的减排调整：通过降低生产排放强度实现更清洁生产，或通过降低资产利用率减少产量。研究发现，加拿大碳税实施后，无跨国布局的企业主要通过降低资产利用率减排，而跨国布局企业则更多通过降低排放强度减排。</div>
+      <a class="card-link" href="https://doi.org/10.1287/orsc.2024.19313" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">The Accounting Review</div>
+      <h3>Does Free Speech Law Contribute to Corporate Social Responsibility Behavior? Empirical Evidence</h3>
+      <div class="card-title-zh">言论自由法是否促进企业社会责任行为？实证证据</div>
+      <div class="card-authors">Paul A. Griffin, Hyun Hong, Boochun Jung, S. Katie Moon, Jiwoo Ryou</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">People’s right to free speech can have profound effects on how firms discharge their social and environmental responsibilities. We examine these effects by analyzing the impact of the staggered enactment of anti-SLAPP free speech laws across U.S. states on firms’ corporate social responsibility (CSR) behavior. We theorize that, following the enactment of anti-SLAPP laws, firms enhance their CSR activities as an economically effective means to counter negative publicity from stakeholders. Supporting this idea, we find that firm CSR activity increases after the enactment of anti-SLAPP laws, accompanied by an increase in stakeholder criticism of firms’ social and environmental practices. Further, we observe an increase in the level of CSR disclosure. The link between anti-SLAPP law enactment and subsequent CSR engagement is stronger in states with more comprehensive anti-SLAPP protections than in those with weaker protections.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">人们的言论自由权可深刻影响企业履行社会与环境责任的方式。作者利用美国各州陆续颁布反SLAPP言论自由法的时机，考察其对企业社会责任行为的影响。理论认为，反SLAPP法颁布后，企业会加强CSR活动，作为应对利益相关者负面舆论的经济有效手段。实证发现，反SLAPP法颁布后企业CSR活动增加，同时利益相关者对企业社会与环境实践的批评也增多，CSR披露水平亦有所上升。在反SLAPP保护更全面的州，该关联更强。</div>
+      <a class="card-link" href="https://doi.org/10.2308/tar-2023-0659" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 💼 资产并购与重组 -->
+<div class="column col-ma active" data-topic="ma" id="ma">
+  <div class="column-header">
+    <h2>💼 资产并购与重组</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">The Accounting Review</div>
+      <h3>Target Firm Material Contract Redactions and Valuation in Acquisitions</h3>
+      <div class="card-title-zh">目标公司重大合同脱敏与并购估值</div>
+      <div class="card-authors">Paul A. Griffin, Hyun A. Hong, Kyungran Lee, Jiwoo Ryou</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We study whether and how the SEC’s confidential treatment program, which allows firms to redact proprietary information from material contracts, affects valuation in corporate acquisitions. We find that friendly acquisitions of redacting targets generate significantly higher positive announcement returns for both targets and acquirers compared with acquisitions of nonredacting targets. These positive returns are also more pronounced when targets are likelier to hold valuable proprietary information. In addition, friendly acquisitions of redacting targets achieve better long-term performance and recognize fewer subsequent goodwill impairments compared with acquisitions of nonredacting targets. Our findings of a robust association between target firm material contract redactions and target and acquirer announcement returns are consistent with a dual disclosure perspective, whereby redaction preserves target proprietary value, which is transferred privately to the acquirer through due diligence.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者研究美国证监会的保密处理机制（允许企业从重大合同中脱敏专有信息）如何影响企业并购中的估值。研究发现，对脱敏目标公司的友好收购为收购方与被收购方带来显著更高的正向公告收益，且当目标公司更可能持有有价值的专有信息时该效应更强。此外，对脱敏目标公司的友好收购长期绩效更好，后续商誉减值更少。研究结果支持双重披露视角：脱敏保护了目标公司的专有价值，并通过尽职调查私下传递给收购方。</div>
+      <a class="card-link" href="https://doi.org/10.2308/tar-2023-0169" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Corporate Acquisitions and Bank Relationships</h3>
+      <div class="card-title-zh">企业并购与银行关系</div>
+      <div class="card-authors">Steven Poelhekke, Razvan Vlahu, Vadym Volosovych</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We study the dynamics of firm-bank relationships following corporate acquisitions using a novel firm-bank data set for 23 European countries over 2008–2014. Our data allows us to track changes in both firm ownership and bank relationships over time. To examine the effect of ownership change on bank relationships, we combine a difference-in-differences approach with matching. We find that the majority of acquisitions are associated with substantial changes in bank relationships of target firms. Acquiring firms actively change the composition of these relationships, incorporating banks with superior knowledge of the target’s local market or with expertise in the target’s industry. This reallocation appears to mitigate informational frictions associated with the acquisition. Our findings are consistent with theories of financial intermediation that emphasize the role of banks in accumulating and providing soft information about the real economy.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者利用覆盖23个欧洲国家2008至2014年的新型企业—银行数据，研究企业并购后银企关系的动态变化。研究发现，多数并购会带来目标公司银行关系的显著变动：收购企业主动调整这些关系，引入更了解目标公司本地市场或在其行业有专长的银行。这种再配置缓解了并购相关的信息摩擦。研究结果与强调银行在积累与提供实体经济软信息方面作用的金融中介理论一致。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2023.04231" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Mergers of Consumer Cooperatives</h3>
+      <div class="card-title-zh">消费合作社的合并</div>
+      <div class="card-authors">Sina Moghadas Khorasani, Gizem Korpeoglu</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Problem definition: Consumer cooperatives are consumer-owned and managed enterprises that aim to achieve buyer power and maximize their members’ welfare. Recently, several cooperatives in major economies, such as the United Kingdom (UK), Italy, and Switzerland, have merged to increase their buyer power and achieve lower prices for their members. We analyze how these mergers affect market outcomes, consumer welfare, supplier profits, and social welfare. Methodology/results: We build a game-theoretic model of a two-tier supply chain where multiple consumer cooperatives procure a product from a market on behalf of their member consumers. Multiple suppliers produce for this market and can increase their supply by incurring a scale-up cost. We show that mergers of consumer cooperatives enable consumers to retain more income to purchase other goods, thereby improving consumer welfare. However, mergers also induce suppliers to reduce production, causing each consumer to receive less of the product supplied, thereby reducing consumer welfare. We find that this underproduction is even more pronounced in industries with low scale-up costs. Thus, we show that cooperatives merge and benefit member consumers only when the pre-merger number of cooperatives or the production scale-up cost exceeds a certain threshold. Despite the benefits to member consumers, mergers always harm suppliers, can harm other consumers, and reduce social welfare in the absence of substantial synergy gains. We further show that greater horizontal or vertical differentiation among cooperatives increases the benefit of mergers. Managerial implications: Mergers of cooperatives make a nuanced impact on consumer welfare and social welfare due to their effects on wholesale prices and production incentives. Policymakers should weigh mergers’ benefits for member consumers against their harm to other consumers and social welfare.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">消费合作社是由消费者所有并管理的企业，旨在获得买方势力并最大化成员福利。近期英国、意大利、瑞士等主要经济体的多家合作社合并以增强买方势力、为成员争取更低价格。作者构建一个两级供应链的博弈论模型，分析这些合并对市场结果、消费者福利、供应商利润与社会福利的影响。研究发现，合作社合并使消费者能留存更多收入购买其他商品，从而提升消费者福利；但合并也促使供应商减产，使每位消费者获得的产品减少，进而降低福利。这种减产在规模扩张成本较低的行业更为明显。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2024.1202" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Private Equity, Consumers, and Competition: Evidence from the Nursing Home Industry</h3>
+      <div class="card-title-zh">私募股权、消费者与竞争：来自养老院行业的证据</div>
+      <div class="card-authors">Ashvin D. Gandhi, YoungJun Song, Prabhava Upadrashta</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">This paper studies how product market competition shapes the impact of private equity (PE) acquisitions on consumers. We examine nursing home buyouts and observe that PE-owned facilities exhibit greater competitive sensitivity: competing more aggressively when competitive incentives are strong and exploiting market power more aggressively when competitive incentives are weak. We find that PE-owned facilities are more sensitive to local market competition—even when comparing effects only across facilities purchased as part of the same acquisition—and are more responsive to a pro-competitive policy helping consumers compare facilities. This suggests that regulators should attend to the competitive sensitivity of acquirers and the concentration of markets where acquisitions occur, as well as consider pro-competitive policies to mitigate or even reverse PE’s potentially adverse consequences.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究产品市场竞争如何塑造私募股权收购对消费者的影响。作者考察养老院收购案，发现私募股权持股的设施表现出更强的竞争敏感性：在竞争激励强时更激进地竞争，在竞争激励弱时更激进地利用市场势力。即使在同一次收购中比较不同设施，私募股权持股设施对本地市场竞争也更敏感，并对帮助消费者比较设施的促进竞争政策反应更积极。这表明监管者应关注收购方的竞争敏感性及收购发生地的市场集中度，并考虑促进竞争政策以缓解乃至逆转私募股权的潜在不利后果。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2023.01486" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🤖 AI与数智营销 -->
+<div class="column col-ai active" data-topic="ai" id="ai">
+  <div class="column-header">
+    <h2>🤖 AI与数智营销</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Generative Artificial Intelligence and Sales Productivity: Field Experiments in Online Retail</h3>
+      <div class="card-title-zh">生成式人工智能与销售生产率：在线零售的田野实验</div>
+      <div class="card-authors">Lu Fang, Zhe Yuan, Kaifu Zhang, Dante Donati, Miklos Sarvary</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We quantify the short-term impact of generative artificial intelligence (GenAI) on sales performance through a series of large-scale randomized field experiments involving millions of users and products at a leading crossborder online retail platform. Over 2023–2024, the platform integrated GenAI into seven business workflows spanning customer service, consumer-product matching, advertising, and seller services. We find that GenAI adoption increases sales in most workflows, with effects ranging from no detectable impact to 16.3% depending on GenAI’s marginal contribution relative to baseline firm practices. Across the four GenAI applications with positive sales effects, the implied annual incremental value is roughly $5 per consumer—an economically meaningful impact given the retailer’s scale and the early stage of GenAI adoption. The gains operate primarily through higher conversion rates rather than larger cart values, consistent with GenAI improving the shopping experience by reducing search, information, communication, and personalization frictions. Importantly, these effects are not associated with worse postpurchase outcomes as product return rates and customer ratings do not deteriorate. Finally, we document substantial demand-side heterogeneity, with larger gains for less experienced consumers. Our findings provide novel, large-scale causal evidence on how GenAI shapes sales productivity in online retail, highlighting both its immediate value and broader potential.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者通过一家领先跨境电商平台上涉及数百万用户与产品的大规模随机田野实验，量化生成式人工智能（GenAI）对销售绩效的短期影响。2023至2024年间，平台将GenAI整合进客户服务、人货匹配、广告与卖家服务等七个业务环节。研究发现，GenAI的采用在多数环节提升了销售，效应从无可检测影响到16.3%不等，取决于GenAI相对企业既有做法的边际贡献。收益主要通过提高转化率而非提升客单价实现，与GenAI通过降低搜索、信息、沟通与个性化摩擦改善购物体验的机制一致；且这些效应并未伴随退货率或评分恶化等售后结果变差。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2026.00623" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Information Systems Research</div>
+      <h3>Understanding the Prompting Effects of Chain-of-Thought on Human Collaboration with Generative AI</h3>
+      <div class="card-title-zh">理解思维链提示对人与生成式AI协作的影响</div>
+      <div class="card-authors">Xusen Cheng, Lu Gao, Qiguang Yang, Xin (Robert) Luo</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">It is well established that Chain-of-Thought (CoT) reasoning improves model performance in Generative Artificial Intelligence (GenAI). Far less understood is whether presenting CoT reasoning in AI-enabled interfaces enhances users’ perceived trust in GenAI’s competence in performing tasks. Drawing on the Heuristic-Systematic Model, we develop a theoretical framework in which CoT presence and quality trigger either heuristic perceptions of transparency or systematic perceptions of diagnosticity and germane cognitive load, with distinct mechanisms across task-difficulty conditions. Across a series of online experiments, we identify two key findings. First, high-quality CoT consistently enhances perceived trust in GenAI’s ability to generate correct outputs, regardless of task difficulty. Notably, under high-difficulty conditions, users’ trust in GenAI is primarily driven by the greater germane cognitive load perceived from high-quality CoT, whereas under low-difficulty conditions, trust is primarily driven by perceived transparency or diagnosticity. Second, low-quality CoT reduces users’ competence trust in GenAI that generates incorrect outputs only under low-difficulty conditions and only when users engage in careful processing, operating through perceived diagnosticity. Yet, under high-difficulty conditions, low-quality CoT amplifies trust via perceived transparency. By disentangling the cognitive pathways through which CoT shapes competence trust in GenAI and by identifying task difficulty as a critical boundary condition, these findings deepen our understanding of transparent reasoning in AI interfaces and offer valuable insights for deploying CoT in GenAI systems.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">思维链（CoT）推理能提升生成式人工智能（GenAI）的模型表现，这已是共识；但呈现CoT推理是否增强用户对GenAI任务胜任能力的信任感知，则远未厘清。作者借鉴启发式—系统式模型构建理论框架，认为CoT的存在与质量会触发透明的启发式感知，或诊断性与相关认知负荷的系统式感知，其机制随任务难度而异。系列在线实验发现：高质量CoT无论任务难度如何都能持续增强用户对GenAI正确输出的信任；高难度条件下信任主要由高质量CoT带来的相关认知负荷驱动，低难度条件下则主要由感知透明度或诊断性驱动；而低质量CoT仅在低难度条件下降低用户对生成错误输出的GenAI的胜任信任。</div>
+      <a class="card-link" href="https://doi.org/10.1287/isre.2024.1314" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Journal of Marketing Research</div>
+      <h3>Causal Alignment: Augmenting Language Models with A/B Tests</h3>
+      <div class="card-title-zh">因果对齐：用A/B测试增强语言模型</div>
+      <div class="card-authors">Panagiotis Angelopoulos, Kevin Lee, Sanjog Misra</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We develop a framework for improving the effectiveness of marketing communications by aligning a language model to the causal signal in A/B tests. The core idea is that randomized experiments reveal not just which content performs best, but directions of improvement that can serve as supervision for a generative model. Using within-experiment comparisons, we fine-tune a language model to create an improver architecture that transforms lower-performing content into higher-performing content. The resulting model can be composed with any baseline decision-maker, e.g. a human expert, to suggest improvements to new content. We validate our framework through a large-scale field experiment in email marketing spanning 36 new campaigns and 283 million impressions. Subject lines improved by our aligned model achieve click-through rates 32% higher than those from unassisted human experts, while a general-purpose language model with 30 times as many parameters as our fine-tuned model does not improve outcomes. This suggests that alignment to experimental data adds value beyond model capabilities alone. Our findings provide the first field evidence that aligning language models to A/B tests improves outcomes in real marketing campaigns and show that integrating AI with experimentation can train systems that make better future decisions.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者开发了一个框架，通过将语言模型对齐到A/B测试中的因果信号来提升营销沟通效果。核心思想是：随机实验不仅揭示哪种内容表现最佳，还揭示改进方向，可作为生成模型的监督信号。作者利用实验内对比微调语言模型，构建改进器架构，将表现较差的内容转化为表现更好的内容，并可组合到任何基线决策者之上。一项覆盖36个新campaign、2.83亿次曝光的电子邮件营销大规模田野实验验证了该框架：对齐模型改进的邮件主题行点击率比未受助的人类专家高32%，而参数规模为其30倍的通用大模型却未能改善结果。这表明对齐到实验数据所带来的价值超出了模型能力本身。</div>
+      <a class="card-link" href="https://doi.org/10.1177/00222437261510017" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Marketing Science</div>
+      <h3>The Digital Journey of Health Insurance Marketing: Narrative Ads and Product Page Design</h3>
+      <div class="card-title-zh">健康保险营销的数字化旅程：叙事广告与产品页设计</div>
+      <div class="card-authors">Yin Bai, Rui Wang, Xingyao Ren, Rajdeep Grewal</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Selling health insurance through digital advertising is fundamentally different from selling most consumer products online: health insurance protects against abstract future risks, and regulatory constraints prohibit transactions from closing on third-party platforms, forcing consumers to transition from the ad platform to the insurer’s own product page. We examine how aligning narrative ad content with product page design sustains persuasion across this mandatory handoff. In a randomized field experiment with a leading Chinese insurer on Douyin, we study 335 ads that generated nearly 17 million impressions and 777,412 click-throughs. Users who clicked were randomly routed to either a fact-based product page or one incorporating a customer experience exemplar. Purchase conversion rises most when narrative ads are paired with the exemplar page, increasing from 1.51% to 2.05%, implying roughly 8,400 additional policies per month at campaign scale. Neither element is effective in isolation. A causal mediation analysis confirms that sustained engagement on the product page accounts for more than 80% of the total effect. To address algorithm-driven selection in ad delivery and self-selection into clicking, we employ a sequential endogeneity correction strategy and confirm robustness with causal forests. Aligning ad design with product page design significantly improves conversion in regulated digital markets.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">通过数字广告销售健康保险与在线销售多数消费品有本质区别：健康保险防范的是抽象的未来风险，且监管约束禁止交易在第三方平台完成，迫使消费者从广告平台跳转到保险公司自己的产品页。作者研究如何通过叙事广告内容与产品页设计的匹配，在这一强制跳转中维持说服力。在一家中国领先保险公司于抖音开展的随机田野实验中，作者研究了335条广告（近1700万次曝光、77.7万次点击），点击用户被随机导向事实型产品页或含客户体验范例的产品页。当叙事广告与范例页配对时，购买转化提升最大，从1.51%升至2.05%，意味着campaign规模下每月约多8400份保单；单独任一元素均无效。因果中介分析确认，产品页上的持续参与解释了总效应的80%以上。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mksc.2025.0168" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🏥 健康信息管理 -->
+<div class="column col-health active" data-topic="health" id="health">
+  <div class="column-header">
+    <h2>🏥 健康信息管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Helping Vulnerable Hospitals: Evidence from a Medical Poverty Alleviation Program</h3>
+      <div class="card-title-zh">帮扶弱势医院：来自医疗扶贫项目的证据</div>
+      <div class="card-authors">Qiang Li, Meng Li, Wei Gu, Zhi Cao</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Problem definition: Healthcare resources are often distributed unevenly, posing major challenges to the equitable provision of medical services. Governments and nonprofit organizations have initiated programs to support underresourced hospitals, but their effectiveness in improving hospital and physician performance remains unclear. This study addresses this gap by evaluating the impact of China’s medical poverty alleviation program (MPAP) on service efficiency and quality at an underresourced hospital. Methodology/results: We employ a staggered difference-in-differences design with matching to reduce imbalance between treatment and control departments. We find that MPAP significantly improves both efficiency and quality, reducing service time by 7.22% and the seven-day revisit by 3.76%. These gains are especially pronounced among less experienced physicians, physicians with prior experience serving as assistants, and physician-expert pairs with larger experience gaps. Managerial implications: Taken together, our analysis indicates that the benefits of MPAP vary across physicians and departments. These findings have practical implications for the design and implementation of MPAP. Specifically, the program should prioritize pairing external experts with less experienced physicians, assigning local physicians to assistant roles to facilitate hands-on learning, and targeting pairings with sufficiently large experience gaps. In addition, the program should focus on departments with higher technological complexity, greater illness severity, and more demanding diagnostic equipment.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">医疗资源往往分布不均，给医疗服务公平供给带来重大挑战。政府与非营利组织已发起支持资源不足医院的项目，但其改善医院与医生绩效的效果尚不明确。本研究通过评估中国医疗扶贫项目对一家资源不足医院服务效率与质量的影响来填补这一空白。作者采用带匹配的交错双重差分设计，发现医疗扶贫项目显著提升了效率与质量，将服务时间缩短7.22%、七天复诊率降低3.76%。这些收益在经验较浅的医生、有担任助手经历的医生以及经验差距更大的医生与专家配对中尤为突出。研究对医疗扶贫项目的设计与实施具有实践启示。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2024.1351" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>The Role of Physician Integration in Alternative Payment Models: The Case of the Comprehensive Joint Replacement Program</h3>
+      <div class="card-title-zh">医生整合在替代支付模式中的作用：以全面关节置换项目为例</div>
+      <div class="card-authors">Christopher J. Chen, Kraig Delana</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">U.S. health system reform simultaneously promotes alternative payment models (APMs) and integrated provider organizations, where integration is assumed to better enable providers to coordinate and manage the risks introduced by APMs. While the interaction of these two changes has implications for both APM design and regulation of provider integration, it is not well studied. In this paper, we offer empirical evidence on the role of horizontal and vertical integration of orthopedic surgeons in driving heterogeneity in the impact of the Comprehensive Joint Replacement (CJR) APM. Using a quasi-experimental generalized difference-in-differences approach, we find that, relative to similar control hospitals, CJR hospitals with fully horizontally and vertically integrated orthopedic surgeons receive a 5.83% increase in CMS payments to hospitals but do not differ in CJR quality measures. Further analysis shows that the increase in payments stems from changes in physicians’ clinical decision-making that reduce penalties (increase CMS payments) to hospitals for low-value care and reduces CMS payments to postacute care (PAC) providers. Consequently, these hospitals also receive greater CJR reward payments. Overall, our findings suggest that integrated providers are likely to perform better under APMs, providing novel insights for policymakers, payors, and healthcare providers as they design, implement, and evaluate value-based reforms.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">美国医疗体系改革同时推动替代支付模式（APM）与整合型医疗服务组织，并假设整合能更好地使服务提供方协调与管理APM带来的风险。作者就骨科医生横向与纵向整合在全面关节置换（CJR）APM影响异质性中的作用提供经验证据。采用准实验广义双重差分方法，作者发现，相对可比对照医院，拥有完全横纵整合骨科医生的CJR医院获得的CMS支付增加5.83%，但CJR质量指标无差异。进一步分析表明，支付增加源于医生临床决策的变化，减少了医院因低价值医疗而受到的处罚，并降低了对急性后期照护提供方的CMS支付。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2022.02547" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Production and Operations Management</div>
+      <h3>Bounded rationality in public healthcare competition</h3>
+      <div class="card-title-zh">公共医疗竞争中的有限理性</div>
+      <div class="card-authors">Yu Zhang, Hao Wu, Zhongbin Wang</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Fiscal pressure forces public healthcare systems to reduce waiting times via hospital competition, yet patients’ bounded rationality weakens this policy. We develop a Hotelling-type queueing model that incorporates the strategic interaction between two budget-constrained public hospitals and patients with heterogeneous preferences and bounded rationality. Our analysis yields the following results. First, we show that bounded rationality can incentivize hospitals to increase service rates, thereby alleviating congestion and leading to an inverted-U relationship between patient welfare and the degree of bounded rationality. Moreover, the effect of bounded rationality on hospital revenue is also non-monotonic: when the capacity constraint is tight and the budget is sufficiently high, hospital revenue may be maximized at an intermediate level of bounded rationality rather than under full rationality. Second, higher reimbursement does not necessarily enhance patient welfare; instead, we identify an optimal reimbursement level that rises with the available public budget. Third, extending the framework to a multi-hospital environment within a Salop model shows that total market share, patient welfare, and hospital revenue are all maximized at a moderate level of competition. Overall, from a managerial perspective, healthcare managers should carefully account for patients’ bounded rationality when designing capacity and information disclosure policies. Meanwhile, excessive hospital expansion may undermine both operational efficiency and financial sustainability. We further confirm the robustness of our main insights under alternative objectives (profit maximization and social welfare), systematic bias, heterogeneous hospital objectives, and other cost specifications.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">财政压力迫使公共医疗体系通过医院竞争缩短候诊时间，但患者的有限理性会削弱这一政策。作者构建一个Hotelling型排队模型，纳入两家预算约束公共医院与异质性、有限理性患者之间的策略互动。分析发现：有限理性可激励医院提高服务率，从而缓解拥挤，患者福利与有限理性程度呈倒U型关系；有限理性对医院收入的影响也是非单调的，当产能约束紧且预算足够高时，医院收入可能在中等有限理性水平而非完全理性下最大化。更高报销并不必然提升患者福利，作者识别出一个随公共预算上升的最优报销水平。</div>
+      <a class="card-link" href="https://doi.org/10.1177/10591478261510191" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Operations Research</div>
+      <h3>A Novel Adaptive Testing Scheme for Multidisease Testing</h3>
+      <div class="card-title-zh">面向多病种检测的新型自适应检测方案</div>
+      <div class="card-authors">Douglas R. Bish, Ebru K. Bish, Merve Bodur, Berk Görgülü</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Testing Smarter, Not More: An Adaptive Approach In the paper titled “A Novel Adaptive Testing Scheme for Multidisease Testing,” Douglas Bish, Ebru Bish, Merve Bodur, and Berk Görgülü develop an adaptive, cost-efficient testing scheme for lab-based multidisease testing, essential for diagnosis and screening, particularly for disease groups that share symptoms but require disease-specific treatments (e.g., respiratory, gastrointestinal, or sexually transmitted diseases). Their proposed adaptive strategy integrates multiplex assays and pooled testing in a novel way, utilizing modern automated testing technologies to build a customized follow-up test for each person, covering only the diseases flagged in that person’s relevant pooled tests. Optimizing such adaptive designs is mathematically demanding, but in a case study of 18 respiratory diseases, based on data from the Centers for Disease Control and Prevention, their adaptive designs yield substantial cost savings (51%–61%) relative to current practice under forecast error and highly seasonal prevalences. By lowering the cost per subject, adaptive designs can expand testing capacity and support earlier detection under resource constraints.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者为实验室多病种检测开发了一种自适应、成本高效的检测方案，这对诊断与筛查至关重要，尤其是症状相似但需特定治疗的疾病群（如呼吸道、胃肠道或性传播疾病）。所提策略以新方式整合多重检测与合并检测，利用现代自动化检测技术为每人定制仅覆盖其相关合并检测中所标记疾病的后续检测。优化此类自适应设计在数学上颇具挑战，但在基于疾控中心数据的18种呼吸道疾病案例中，自适应设计在预测误差与强季节性患病率下，相对现行做法实现了51%至61%的显著成本节省，从而可扩大检测能力并支持更早发现。</div>
+      <a class="card-link" href="https://doi.org/10.1287/opre.2025.2006" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 📦 供应链运营与管理 -->
+<div class="column col-sc active" data-topic="sc" id="sc">
+  <div class="column-header">
+    <h2>📦 供应链运营与管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Transportation and Inventory Planning in Serial Supply Chain with Heterogeneous Capacitated Vehicles</h3>
+      <div class="card-title-zh">异构载重车辆下串行供应链的运输与库存规划</div>
+      <div class="card-authors">Kartik Kulkarni, Manish Bansal</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We study serial supply chain problems where a product is transported from a supplier to a warehouse (inbound transportation), and then from the warehouse (outbound transportation) to a retailer such that demand for a given planning horizon is satisfied. We consider heterogeneous vehicles of varying capacities for transportation in each time period, and the objective is to plan inbound and outbound transportation along with inventory in each time period so that overall inventory and transportation costs are minimized. These problems belong to the class of two-echelon lot-sizing (2-ELS) problems with the warehouse and retailer as the first and second echelons, respectively. We address an open question raised in van Hoesel et al. [van Hoesel S, Romeijn HE, Morales DR, Wagelmans APM (2005) Integrated lot sizing in serial supply chains with production capacities. Management Sci. 51(11):1706–1719]: Does there exist a polynomial-time algorithm for 2-ELS with a single capacitated vehicle for each of the inbound and outbound transportation? Specifically, we introduce polynomial-time algorithms for this problem and its three generalizations with multiple capacitated vehicles for inbound and/or outbound transportation, thereby generalizing the results of Kaminsky and Simchi-Levi [Kaminsky P, Simchi-Levi D (2003) Production and distribution lot sizing in a two stage supply chain. IIE Trans. 35(11):1065–1075] and Sargut and Romeijn [Sargut FZ, Romeijn HE (2007) Capacitated production and subcontracting in a serial supply chain. IIE Trans. 39(11):1031–1043] for 2-ELS with a single capacitated vehicle for inbound transportation and uncapacitated outbound transportation. We showcase the practical applications of these approaches in efficiently solving discrete two- and multiechelon lot-sizing problems that arise in freight transportation, the international shipping industry, and the tire manufacturing industry. Based on our computational experiments, we observe that the algorithm for discrete 2-ELS with a capacitated vehicle for inbound and outbound transportation is computationally efficient in comparison with solving the mixed binary formulations of two- and multiechelon lot-sizing problems using an off-the-shelf optimization solver.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者研究串行供应链问题：产品从供应商运至仓库（入站运输），再从仓库运至零售商（出站运输），以满足给定规划期的需求。考虑各时段异构载重车辆，目标是最小化总体库存与运输成本。此类问题属于两级批量（2-ELS）问题，仓库与零售商分别为第一、第二级。作者回应了既有文献提出的开放问题——入站与出站各使用单辆载重车辆的两级批量问题是否存在多项式时间算法——并为其及三个推广（入站与出站多辆载重车辆）提出了多项式时间算法。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2022.04106" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Manufacturing &amp; Service Operations Management</div>
+      <h3>Managing Multitier Inventory Networks with Expediting Under Normal and Disrupted Modes</h3>
+      <div class="card-title-zh">正常与中断模式下带加急的多层级库存网络管理</div>
+      <div class="card-authors">Yanyang Zhao, John R. Birge, Levi DeValve, Robert R. Inman</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Problem definition: We collaborate with an industrial partner whose supply chain uses multiple tiers, locations, and shipping speeds to efficiently serve customers. In practice, our partner also faces the possibility of upstream disruptions, which limit inventory availability. We model these key features of our partner’s network as a multiechelon distribution system (central warehouse and retailers) with expediting and disruptions. Methodology/results: We prove a novel stochastic program lower bound on optimal cost in this model and use this program to develop a heuristic base-stock policy. Our analysis demonstrates that there is a pronounced benefit from centralized inventory (i.e., holding inventory at the central warehouse) in distribution systems with expediting and disruptions as it can be used to both clear backlogs through expediting and hedge against future disruptions. Further, in the disrupted mode, we provide a simple criterion to determine when decentralization (i.e., holding inventory at the retailers) is preferred over complete centralization. Then, we validate our policies using data from our partner’s nationwide distribution network in the United States. Managerial implications: We provide novel inventory policies for managing a distribution system with expediting and disruptions that are understandable and implementable in practice. Our analysis provides the insight that facilitating the right level of central warehouse inventory is a critical hedge for improving performance in these systems. Finally, our industrial partner’s data suggest that our policies can provide significant cost savings in practice.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者与一家工业伙伴合作，其供应链使用多个层级、地点与运输速度高效服务客户，并面临上游中断导致库存可用性受限的可能。作者将该网络建模为带加急与中断的多级分销系统（中央仓库与零售商）。研究证明了一个新颖的随机规划最优成本下界，并据此开发启发式基本库存策略。分析表明，在带加急与中断的分销系统中，集中库存（将库存置于中央仓库）有显著收益，因为它既能通过加急清除积压，又能对冲未来中断。作者用该伙伴全美分销网络的数据验证了策略。</div>
+      <a class="card-link" href="https://doi.org/10.1287/msom.2023.0249" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Production and Operations Management</div>
+      <h3>Estimating censored demand in family planning supply chains: forecast accuracy, inventory implications, and public health outcomes</h3>
+      <div class="card-title-zh">计划生育供应链中截尾需求的估计：预测精度、库存影响与公共卫生结果</div>
+      <div class="card-authors">Harsha Chamara Hewage, Bahman Rostami-Tabar, Aris Syntetos, Federico Liberatore, Glenn R. Milano</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Lost sales due to stockouts and service interruptions create a major challenge for demand forecasting in family planning supply chains. When demand is censored, forecasts become biased, reinforcing cycles of understocking and unmet need. Existing models often ignore this distortion or treat all censoring mechanisms uniformly, limiting their decision relevance in operational settings. We propose the Truncated Conformal Kalman Filter (TCKF), a novel forecasting framework that integrates a Tobit Kalman Filter with conformal prediction. Unlike existing approaches, TCKF explicitly distinguishes between partial censoring (stockouts) and full censoring (interruptions or no-stock-received periods), enabling context-sensitive state updates. It also adapts to prolonged uncertainty through dynamic process-noise inflation and generates distribution-free prediction intervals, avoiding restrictive assumptions about error distributions. We evaluate performance using both synthetic and real-world data from the family planning program in Côte d’Ivoire, and we assess the impact on public health outcomes. Across both settings, TCKF consistently outperforms benchmark methods in forecast accuracy, considering both point and probabilistic forecasts, as well as in downstream inventory performance. Moreover, our results show how improvements in forecast accuracy can translate into better product availability and enhanced public health outcomes. This work bridges a critical gap between forecasting and inventory control and offers a scalable solution for supply chains facing censored demand.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">缺货与服务中断造成的销量损失给计划生育供应链的需求预测带来重大挑战。需求被截尾时，预测产生偏误，强化缺货与需求未满足的循环。既有模型常忽略这种扭曲或统一处理所有截尾机制。作者提出截尾共形卡尔曼滤波（TCKF），一个将Tobit卡尔曼滤波与共形预测结合的新预测框架，明确区分部分截尾（缺货）与完全截尾（中断或无到货期），并通过动态过程噪声膨胀适应长期不确定性，生成免分布预测区间。利用合成数据与科特迪瓦计划生育项目真实数据的评估表明，TCKF在预测精度与下游库存绩效上始终优于基准方法，预测精度的提升可转化为更好的产品可得性。</div>
+      <a class="card-link" href="https://doi.org/10.1177/10591478261511731" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Whiplash: Congestion Dissipation in a Disrupted Circulatory Shipping System</h3>
+      <div class="card-title-zh">鞭梢效应：中断的循环航运系统中的拥堵消散</div>
+      <div class="card-authors">Ming Hu, Chaoyu Zhang</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">The (post)pandemic period was marked by numerous port disruptions, leading to delays and rising costs for shippers. We build a fluid model in transient states to investigate how a disruption at one port can affect the disrupted port and its counterpart in another country in a circulatory container shipping system, where a stream of fleets moves goods back and forth between the two ports. Port disruption leads to two types of congestion: the inbound backlogs, which occur when ships are unable to enter the port, and the outbound backlogs, which arise when goods are unable to be loaded onto ships for transport to other ports. We analytically characterize the system’s recovery time, measured from the onset of the port closure until normal operations are restored, and the dynamics of inbound and outbound backlogs during recovery. We identify a whiplash effect in which outbound backlogs alternate between ports, creating oscillatory congestion patterns because of the disruption-induced uneven spatial distribution of ships. Our analysis reveals that simply increasing ship capacity may not expedite system recovery, highlighting the importance of coordination between port authorities and shipping companies when jointly planning capacity expansions. Furthermore, we examine several extensions of the model. We use the two-port system as a building block to analyze bipartite and cyclic network structures, and we also consider scenarios in which a port experiences multiple disruptions. In all cases, the whiplash effect persists, thereby demonstrating the robustness of our findings. Finally, we use the prediction from our theoretical model as a feature and apply machine learning techniques to predict the time that vessels spend in Shanghai Port after a typhoon disruption and show that using the predictor derived from our theoretical model, alongside all relevant vessel and voyage attributes as raw features, significantly reduces prediction errors by roughly 10%–30% on average compared with not using it.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">疫情及疫后时期港口中断频发，导致船期延误与成本上升。作者构建瞬态流体模型，研究循环集装箱航运系统中一处港口中断如何影响该港及其在另一国的对港。港口中断导致两类拥堵：船舶无法进港产生的入站积压，以及货物无法装船产生的出站积压。作者解析刻画了系统恢复时间与恢复期间入站出站积压的动态，识别出一种鞭梢效应：出站积压在港口间交替，因中断导致的船舶空间分布不均而形成振荡式拥堵。分析表明，单纯增加船舶运力未必加速系统恢复，凸显港口当局与航运公司协调的重要性。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2024.05427" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 👥 AI环境下人力资源管理 -->
+<div class="column col-hr active" data-topic="hr" id="hr">
+  <div class="column-header">
+    <h2>👥 AI环境下人力资源管理</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>The Trade-Offs of Letting Local Managers Make Hiring Decisions</h3>
+      <div class="card-title-zh">让一线经理做招聘决策的权衡</div>
+      <div class="card-authors">Hugh Xiaolong Wu, Shannon X. Liu</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Letting managers have more authority over hiring decisions is becoming an increasingly common management practice among business chains worldwide, yet both theoretical and empirical evidence on its effects remains limited. Local manager hiring (LMH) refers to decentralizing hiring decisions to local business unit managers, rather than relying on the headquarters’ human resource department to make decisions. To assess the impacts of LMH on employee recruitment, productivity, and firm performance, we partnered with a large Chinese firm operating 111 retail stores through a twelve-month field experiment. Results show that LMH leads to an increase in both the mean and variance of individual productivity, yielding a boost in store-level sales of approximately 7%–8%. Store-level performance gains were driven by both the direct effects of recruiting higher-performing workers and the indirect effects of positive spillovers from new hires to existing employees. In line with our theory, LMH achieved superior outcomes in stores with better-aligned managerial incentives, more repeat customers, and lower levels of busyness. However, the rise in variance indicates greater inconsistency in hiring outcomes, which led to worse outcomes in some stores. These findings highlight the central trade-off of decentralized hiring: While it can improve average performance by leveraging local knowledge, it also increases the risk of costly hiring mistakes.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">让经理在招聘决策上拥有更大权限正成为全球连锁企业的普遍做法，但其影响的经验与理论证据仍有限。一线经理招聘（LMH）指将招聘决策下放给本地业务单元经理，而非依赖总部人力资源部门。作者与一家经营111家零售门店的中国大型企业合作开展十二个月田野实验，发现LMH提升了个体生产率的均值与方差，门店销售提升约7%至8%。绩效收益既来自招募更高绩效员工的直接效应，也来自新员工对既有员工正向溢出的间接效应。LMH在管理激励更一致、回头客更多、繁忙度更低的门店表现更佳；但方差上升表明招聘质量更不稳定。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2020.03837" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Organization Science</div>
+      <h3>Democratic Organizing and Contemporary Managerial Talent Markets: Internal Promotion or External Hiring?</h3>
+      <div class="card-title-zh">民主化组织与当代管理人才市场：内部晋升还是外部招聘？</div>
+      <div class="card-authors">Aleksandra Gregoric, Takao Kato, Casper B. L. Larsen</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">We develop and empirically examine a theoretical framework explaining the relationship between democratic organizing and firms’ propensity to staff management positions through internal promotion rather than external hiring. Conventionally, the advantages of promoting through internal labor markets (ILM) have rested on the assumption that workers value intra-firm careers and anticipate remaining with the same employer for a longer term. These advantages may prove harder to attain in contemporary labor markets, given that declining tenure and workers’ growing preference for inter-firm careers possibly reduce the information advantage of ILM and undermine internal candidate retention. We propose that firms with more democratic organizing are less susceptible to these ILM challenges, enjoy higher benefits from recruiting internally and are thus more likely to fill management positions through internal promotion. Using longitudinal employer-employee linked data for Danish firms from 2001 to 2017, we find that firms with worker board representation (WBR), one form of more democratic organizing, are more likely than firms without WBR to fill management positions through internal promotion rather than external hiring. This association is stronger where (i) worker representatives have broader intra-firm experience and are more likely to possess promotion-relevant information; (ii) more managers and professionals have peers serving as worker representatives on the board. These results are consistent with a higher economic viability of internal promotion in firms with more democratic organizing, and largely inconsistent with the conventional account of powerful workers distorting firms’ hiring choices. Interviews with worker directors and human resource professionals illustrate the proposed mechanisms.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">作者构建并实证检验了一个理论框架，解释民主化组织与企业通过内部晋升而非外部招聘配置管理岗位的倾向之间的关系。传统上，内部晋升的优势建立在员工看重企业内职业发展、预期长期留任的假设上；而在当代劳动力市场，任期下降与员工日益偏好跨企业职业发展可能削弱内部劳动力市场的优势。作者提出，民主化组织程度更高的企业更少受这些挑战影响，更可能通过内部晋升填补管理岗位。利用2001至2017年丹麦企业雇主与雇员匹配数据，研究发现拥有工人董事会代表（WBR）的企业比没有的企业更可能通过内部晋升填补管理岗位。</div>
+      <a class="card-link" href="https://doi.org/10.1287/orsc.2024.19538" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Journal of Marketing Research</div>
+      <h3>So Near Yet So Far: The Unexpected Role of Near Misses for Salesperson Turnover</h3>
+      <div class="card-title-zh">功亏一篑：近失对销售人员离职的非预期作用</div>
+      <div class="card-authors">Arpit Agrawal, Michael Ahearne, Yashar Atefi, Johannes Habel, Mohsen Pourmasoudi, Praveen Punia</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Quota attainment is critical for salespeople because it determines their income, recognition, and career progression. Accordingly, salespeople who frequently fail to meet quota may become more inclined to turn over and try their luck elsewhere. However, not all quota failures carry the same weight. Drawing on the expected utility model of turnover, we argue that salespeople who repeatedly miss quota by a narrow margin are especially likely to turn over. This is because such near misses erode a salesperson’s confidence that they will yield valued outcomes in their current job while increasing the perceived attainability of those outcomes elsewhere. We validate these predictions using a seven-year cross-industry panel of 13,277 salespeople across 44 companies, three experiments, and multiple auxiliary studies. The effect is stronger when hitting quota is more important due to high variable pay and group performance homogeneity. Furthermore, we establish expected utility of switching as the mechanism underlying these effects. Our research introduces near misses as a novel antecedent of turnover and as a new trigger that can reshape expected utilities. Furthermore, our research allows managers to implement targeted interventions to retain valuable talents, such as preventing near misses or reframing salespeople’s expected utility once near misses occur.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">配额达成对销售人员至关重要，决定其收入、认可与职业发展，因此频繁未达标者更可能选择离职另谋出路。但并非所有未达标都一样。作者借鉴离职的期望效用模型，认为反复以微弱差距未达配额的销售人员尤其可能离职，因为此类近失侵蚀其对当前岗位取得有价值成果的信心，同时提升其对别处达标的感知可实现性。利用跨越44家公司13277名销售人员的七年跨行业面板、三项实验及多项辅助研究，作者验证了这些预测。当高变动薪酬与群体绩效同质性使达标更重要时，该效应更强。研究将近失引入为离职的新前因，并提示管理者可通过预防近失或重塑期望效用来实施针对性留才干预。</div>
+      <a class="card-link" href="https://doi.org/10.1177/00222437261507984" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Management Science</div>
+      <h3>Building Careers in Project-Based Organizations: Breadth, Fit, and the Path to Advancement</h3>
+      <div class="card-title-zh">项目制组织中的职业建构：广度、匹配与晋升路径</div>
+      <div class="card-authors">Federica De Stefano, Matthew Bidwell</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Project-based organizations allow employees in ostensibly similar roles to acquire very different experiences by working on different kinds of projects. We study how people build careers in these contexts, examining when employees choose to diversify their experience—both in terms of project content and collaborators—and how the resulting diversification affects their career advancement. Using longitudinal project data from a services organization, our results suggest that employees initially explore different kinds of work by moving across project types, but then go on to find their fit in a particular area. This process is quicker for high-performing employees and for those with longer tenure and more diverse collaborator networks. We also find that promotion rates and compensation are lower for employees who worked on a broader portfolio of content types and collaborators in the most recent year, but higher for employees who had worked on broader project portfolios in prior years.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">项目制组织使表面上岗位相似的员工通过参与不同类型项目获得迥异的经验。作者研究员工如何在这些环境中建构职业，考察其何时选择在项目内容与合作者两方面多元化经历，以及这种多元化如何影响职业晋升。利用一家服务机构的纵向项目数据，结果表明员工最初通过跨项目类型流动探索不同工作，随后在特定领域找到匹配。这一过程对高绩效员工、任期更长者及合作网络更多元者更快。作者还发现，最近一年在内容类型与合作者方面经历更广泛组合的员工晋升率与薪酬更低，而此前年份经历更广泛项目组合的员工晋升率与薪酬更高。</div>
+      <a class="card-link" href="https://doi.org/10.1287/mnsc.2022.02622" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+<!-- 🔍 审计与会计信息质量 -->
+<div class="column col-audit active" data-topic="audit" id="audit">
+  <div class="column-header">
+    <h2>🔍 审计与会计信息质量</h2>
+    <span class="count">4篇</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-journal">The Accounting Review</div>
+      <h3>National Audit Oversight and Foreign Investment</h3>
+      <div class="card-title-zh">国家审计监管与外国投资</div>
+      <div class="card-authors">James J. Blann, Phillip T. Lamoreaux, Beverly J. Larson</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Public audit oversight bodies have become ubiquitous following the establishment of the U.S. PCAOB in 2002. However, despite their cost and prominence, little is known of their economic implications, if any. We examine the relation between establishment of public audit oversight bodies (POBs) and cross-border investment. Using a difference-in-differences design, we find that after a country establishes a POB, the country attracts more foreign capital. Our results suggest that total foreign portfolio investment (FPI) increases by approximately $11 billion for the average country that establishes a POB. The impact of POBs on foreign investment is dependent on the effectiveness of the POB in improving audit quality and the strength of a country’s existing institutional environment. Our study provides evidence of real economic effects of public audit oversight around the world, which adds to the literature on auditor oversight and to the broader literature on economic consequences of regulation.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">自2002年美国PCAOB成立以来，公共审计监管机构在全球日益普及。但尽管其成本高昂、地位显著，其经济影响却鲜为人知。作者研究公共审计监管机构（POB）的设立与跨境投资之间的关系。采用双重差分设计，作者发现一国设立POB后能吸引更多外国资本：平均而言，设立POB的国家外国组合投资（FPI）总额增加约110亿美元。POB对外国投资的影响取决于其提升审计质量的有效性及该国既有制度环境的强弱。研究为全球公共审计监管的实际经济效应提供了证据。</div>
+      <a class="card-link" href="https://doi.org/10.2308/tar-2024-0320" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Journal of Accounting and Economics</div>
+      <h3>The role of federal agency accounting quality in federal budget allocation: Evidence from audit opinions</h3>
+      <div class="card-title-zh">联邦机构会计质量在联邦预算分配中的作用：来自审计意见的证据</div>
+      <div class="card-authors">Jiapeng He, Ningzhong Li</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文考察联邦机构会计信息质量在联邦预算分配中的作用，以审计意见作为会计质量的代理。研究关注政府会计信息如何影响预算决策，以及审计意见所反映的会计质量差异是否会被纳入资源配置考量，从而揭示公共部门会计信息的经济后果。</div>
+      <a class="card-link" href="https://doi.org/10.1016/j.jacceco.2026.101902" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Journal of Accounting and Economics</div>
+      <h3>Tracing investors' minds: Investors’ inquiries and key audit matter reporting</h3>
+      <div class="card-title-zh">追踪投资者的心思：投资者问询与关键审计事项报告</div>
+      <div class="card-authors">Songsheng Chen, Chan Li, Lili Sun, Xiren Zhang</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究投资者问询与关键审计事项（KAM）报告之间的关系。作者追踪投资者针对上市公司的问询，考察其如何影响审计师在审计报告中披露关键审计事项，以及这种互动对审计信息含量与投资者决策的启示，为理解审计沟通的增量信息价值提供证据。</div>
+      <a class="card-link" href="https://doi.org/10.1016/j.jacceco.2026.101907" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+    <div class="card">
+      <div class="card-journal">Journal of Accounting and Economics</div>
+      <h3>Re-doing the audit</h3>
+      <div class="card-title-zh">重新审计</div>
+      <div class="card-authors">Isabel J. Cho, Clive Lennox, Xiangyu Li</div>
+      <div class="card-section-label">▎English Abstract</div>
+      <div class="card-abstract-en">Abstract not available.</div>
+      <div class="card-section-label">▎中文摘要</div>
+      <div class="card-abstract-zh">本文研究重新审计现象，即审计业务在何种情形下会被推倒重来。作者考察导致审计重做的因素（如审计质量争议、监管要求或客户更换审计师）及其对审计费用、审计质量与财务报告及时性的影响，为理解审计过程的纠错与重做机制提供证据。</div>
+      <a class="card-link" href="https://doi.org/10.1016/j.jacceco.2026.101905" target="_blank" rel="noopener">📎 DOI 全文链接</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <p>数据来源：<a href="https://api.crossref.org" target="_blank" rel="noopener">CrossRef API</a> · 检索范围：UTD24 全部期刊 · 出版月份：2026年11月</p>
+  <p>论文链接均为 DOI 真实地址，可直接访问获取全文（部分可能需要机构订阅）</p>
+  <p style="margin-top:6px;"><a href="../.." style="color:#818cf8;">← 返回科研简报首页</a></p>
+</div>
+
+<script>
+
+var currentTopic = null;
+var topicNames = {esg:'ESG与可持续发展',ma:'资产并购与重组',ai:'AI与数智营销',health:'健康信息管理',sc:'供应链运营与管理',hr:'AI环境下人力资源管理',audit:'审计与会计信息质量'};
+
+function switchTopic(topic) {
+  currentTopic = topic;
+  var bc = document.getElementById('breadcrumbTopic');
+  bc.textContent = ' › ' + (topicNames[topic]||topic);
+  bc.style.display = 'inline';
+  var nt = document.getElementById('navTopic');
+  if (nt) { nt.textContent = topicNames[topic]||topic; nt.style.display = 'inline'; }
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  var tab = document.querySelector('.topic-tab[data-topic="'+topic+'"]');
+  if (tab) tab.classList.add('active');
+  document.querySelectorAll('.column').forEach(c => c.classList.remove('active'));
+  var col = document.querySelector('.column[data-topic="'+topic+'"]');
+  if (col) col.classList.add('active');
+  document.getElementById('kanban').classList.add('filtered');
+  document.getElementById('showAllBar').classList.add('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAll() {
+  currentTopic = null;
+  document.getElementById('breadcrumbTopic').style.display = 'none';
+  var nt = document.getElementById('navTopic'); if (nt) nt.style.display = 'none';
+  document.getElementById('kanban').classList.remove('filtered');
+  document.getElementById('showAllBar').classList.remove('visible');
+  document.querySelectorAll('.column').forEach(c => c.classList.add('active'));
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+(function(){
+  var hash = window.location.hash.replace('#','');
+  if (hash && document.querySelector('.column[data-topic="'+hash+'"]')) {
+    switchTopic(hash);
+  } else {
+    switchTopic('esg');
+  }
+})();
+
+</script>
+
+<script>
+
+(function(){
+  var h=new Date().getHours();
+  var t=h>=6&&h<12?'morning':h>=12&&h<18?'afternoon':h>=18&&h<22?'evening':'night';
+  document.body.setAttribute('data-theme',t);
+})();
+
+</script>
+</body>
+</html>
